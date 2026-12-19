@@ -220,10 +220,10 @@
       "vercel_url": "https://teadvuse-ja-perspektiivi-kaardistus.vercel.app",
       "visibility": "public",
       "status": "live",
-      "version": "e7698fd48f1f8482a192f2f95fcaac7a32d7ad8d",
+      "version": "0.2",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "GitHubi pakett kontrollitud kohaliku sync-kirje järgi 2026-12-19; Verceli aadress kontrollimata, seega tühi."
+      "note": "Avalik pakett v0.2: 25 postitust, 314 allikat portaali loenduse järgi; GitHub commit 82b446806d6fc05f53da18564c4b6a044055626f, Vercel production dpl_FwGPU8krEiJJSsyoXWZZV1ftALJU READY, avalik avanemine kontrollitud 2026-12-19."
     },
     {
       "id": "intiimsuse-ja-rahulduse-kaardistus",
