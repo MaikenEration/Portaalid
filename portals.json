@@ -196,15 +196,16 @@
       "name": "Vaimse intellekti portaal",
       "group": "teema",
       "space_slug": "vaimse-intellekti-portaal",
-      "repo": "vaimse-intellekti-portaal",
-      "repo_url": null,
+      "repo": "Portaalid/vaimse-intellekti-portaal",
+      "repo_url": "https://github.com/MaikenEration/Portaalid/tree/main/vaimse-intellekti-portaal",
       "github_pages_url": null,
       "vercel_url": null,
       "visibility": "public",
-      "status": "planned",
+      "status": "published",
       "version": null,
-      "updated_at": null,
-      "zulip_channel": null
+      "updated_at": "2026-12-19",
+      "zulip_channel": null,
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. 120 postitust, 498 allikat, 502 registrikirjet. Eraldi repo loomine on GitHub Appi õiguste tõttu blokeeritud (403), pakett elab Portaalid repo alamkaustas. GitHub Pages vajab repo seadetes sisselülitamist."
     },
     {
       "id": "teadvuse-ja-perspektiivi-kaardistus",
