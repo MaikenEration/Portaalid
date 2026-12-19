@@ -50,7 +50,7 @@ function render(){
  </article>`).join('');
  document.getElementById('more').style.display=f.length>shown?'':'none';
 }
-fetch('data.json').then(r=>r.json()).then(d=>{items=d.items;
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>fetch('https://raw.githubusercontent.com/MaikenEration/Portaalid/main/patriootlikkuse-ja-riikluse-kaardistus/data.json').then(r=>r.json())).then(d=>{items=d.items;
  document.getElementById('stats').innerHTML=
  `<div class="stat"><b>${d.meta.records}</b><br>kirjet baasis</div>
   <div class="stat"><b>${d.meta.with_url}</b><br>täpse süvalingiga</div>
