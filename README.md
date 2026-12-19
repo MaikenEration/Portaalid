@@ -2,7 +2,7 @@
 
 Info ja uudiste portaalid — mida ise loome. Reklaamivabad, eestikeelsed, algallikate ja täpsete süvalinkidega.
 
-See repo on Maikeni portaalide avalik keskus: arhitektuuriplaan ([ARHITEKTUURIPLAAN.md](ARHITEKTUURIPLAAN.md)) ja keskregister ([portals.json](portals.json)). Registris on **24 kirjet**, neist **12 elusat** (Vercelis ja selle repo alamkaustas) ja 12 planeeritud. Elusate pakettide kogumaht repos on umbes **12.7 MB** (failide suuruste summa, seis 2026-12-19).
+See repo on Maikeni portaalide avalik keskus: arhitektuuriplaan ([ARHITEKTUURIPLAAN.md](ARHITEKTUURIPLAAN.md)) ja keskregister ([portals.json](portals.json)). Registris on **24 kirjet**, neist **13 elusat** (Vercelis ja selle repo alamkaustas) ja 11 planeeritud. Elusate pakettide kogumaht repos on umbes **18.7 MB** (failide suuruste summa, seis 2026-12-19).
 
 **Viimati uuendatud:** 2026-12-19 (Europe/Tallinn). README uuendatakse paar korda päevas (päeval ja õhtul), kui registris, linkides või statistikas midagi muutub; ööpaus 23:00–07:00.
 
@@ -16,6 +16,7 @@ See repo on Maikeni portaalide avalik keskus: arhitektuuriplaan ([ARHITEKTUURIPL
 | **Vaimse tervise portaal** | teema | [vaimse-tervise-portaal.vercel.app](https://vaimse-tervise-portaal.vercel.app) | [alamkaust](https://github.com/MaikenEration/Portaalid/tree/main/vaimse-tervise-portaal) | ootel (kontrollitud 2026-12-19: Pages ei ole veel sisse lülitatud) | elus | 2026-12-19 | 1640 kirjet, 13 taastamata linki ausalt märgitud | ~3634 KB |
 | **Vaimse intellekti portaal** | teema | [vaimse-intellekti-portaal.vercel.app](https://vaimse-intellekti-portaal.vercel.app) | [alamkaust](https://github.com/MaikenEration/Portaalid/tree/main/vaimse-intellekti-portaal) | ootel (kontrollitud 2026-12-19: Pages ei ole veel sisse lülitatud) | elus | 2026-12-19 | 120 postitust, 498 allikat, 502 registrikirjet | ~1823 KB |
 | **Teadvuse ja perspektiivi kaardistus** | teema | [teadvuse-ja-perspektiivi-kaardistus.vercel.app](https://teadvuse-ja-perspektiivi-kaardistus.vercel.app) | [alamkaust](https://github.com/MaikenEration/Portaalid/tree/main/teadvuse-ja-perspektiivi-kaardistus) | ootel (kontrollitud 2026-12-19: Pages ei ole veel sisse lülitatud) | elus | 2026-12-19 | 25 postitust, 303 allikat, 488 unikaalset süvalinki | ~98 KB |
+| **Intiimsuse ja rahulduse portaal** | teema | [intiimsuse-ja-rahulduse-kaardistus.vercel.app](https://intiimsuse-ja-rahulduse-kaardistus.vercel.app) | [alamkaust](https://github.com/MaikenEration/Portaalid/tree/main/intiimsuse-ja-rahulduse-kaardistus) | ootel (kontrollitud 2026-12-19: Pages ei ole veel sisse lülitatud) | elus | 2026-12-19 | 973 avalikku kirjet, 973 unikaalset põhi-süvalinki (v0.1; 29 kirjel link taastamist vajav, ausalt märgitud) | ~6191 KB |
 | **Ilu ja välimuse portaal** | teema | [ilu-ja-valimuse-portaal.vercel.app](https://ilu-ja-valimuse-portaal.vercel.app) | [alamkaust](https://github.com/MaikenEration/Portaalid/tree/main/ilu-ja-valimuse-portaal) | ootel (kontrollitud 2026-12-19: Pages ei ole veel sisse lülitatud) | elus | 2026-12-19 | 300 uusimat postitust (id 191–490), 790 allikat, 35 allikakanalit | ~1161 KB |
 | **Patriootlikkuse ja riikluse kaardistus** | teema | [patriootlikkuse-ja-riikluse-kaardis.vercel.app](https://patriootlikkuse-ja-riikluse-kaardis.vercel.app) | [alamkaust](https://github.com/MaikenEration/Portaalid/tree/main/patriootlikkuse-ja-riikluse-kaardistus) | ootel (kontrollitud 2026-12-19: Pages ei ole veel sisse lülitatud) | elus | 2026-12-19 | 1154 avalikku kirjet, 3628 süvalinki | ~1768 KB |
 | **Laste meedia portaal** | meedia | [laste-meedia-portaal.vercel.app](https://laste-meedia-portaal.vercel.app) | [alamkaust](https://github.com/MaikenEration/Portaalid/tree/main/laste-meedia-portaal) | ootel (kontrollitud 2026-12-19: Pages ei ole veel sisse lülitatud) | elus | 2026-12-19 | 293 baasikirjet, 12 kategooriat, ainult üldkokkuvõte (summary-only) | ~12 KB |
@@ -31,6 +32,7 @@ Teemad ja märksõnad lühidalt:
 - **Vaimse tervise portaal** — vaimne tervis, abi Eestis, tõendus ja piirid.
 - **Vaimse intellekti portaal** — õppimine, mälu, tähelepanu, loovus, tarkus, aju tervis.
 - **Teadvuse ja perspektiivi kaardistus** — teadvus, perspektiiv, keha ja aju, kultuur, kosmos.
+- **Intiimsuse ja rahulduse portaal** — lähedus, suhted ja kommunikatsioon, keha ja tervis, kultuur, tõendus.
 - **Ilu ja välimuse portaal** — ilu, välimus, nahk, juuksed, kultuurid, tõendus.
 - **Patriootlikkuse ja riikluse kaardistus** — patriootlikkus, riiklus, ajalugu, institutsioonid, meedia.
 - **Laste meedia portaal** — laste ja pere meedia Eestis, koondpilt.
@@ -50,7 +52,6 @@ Need on registris, aga avalikku paketti veel ei ole; iga avalikustamine on erald
 - **Eesti talvise taimetoidu mega-atlas** (teema) — staatus: planeeritud, Verceli/GitHubi aadress täitmata, viimane uuendus täitmata, statistika täitmata.
 - **Vaimse tervise kaardistus** (teema) — staatus: planeeritud, Verceli/GitHubi aadress täitmata, viimane uuendus täitmata, statistika täitmata.
 - **Vaimse intellekti kaardistus** (teema) — staatus: planeeritud, Verceli/GitHubi aadress täitmata, viimane uuendus täitmata, statistika täitmata.
-- **Intiimsuse ja rahulduse portaal** (teema) — staatus: planeeritud, Verceli/GitHubi aadress täitmata, viimane uuendus täitmata, statistika täitmata.
 - **Ilu ja välimuse kaardistus** (teema) — staatus: planeeritud, Verceli/GitHubi aadress täitmata, viimane uuendus täitmata, statistika täitmata.
 - **Naiste meedia portaal** (meedia) — staatus: planeeritud, Verceli/GitHubi aadress täitmata, viimane uuendus täitmata, statistika täitmata.
 - **Eakate meedia portaal** (meedia) — staatus: planeeritud, Verceli/GitHubi aadress täitmata, viimane uuendus täitmata, statistika täitmata.
