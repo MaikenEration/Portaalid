@@ -30,15 +30,16 @@
       "name": "Atlaste portaal",
       "group": "keskus",
       "space_slug": "atlaste-portaal",
-      "repo": "atlaste-portaal",
-      "repo_url": null,
+      "repo": "Portaalid/atlaste-portaal",
+      "repo_url": "https://github.com/MaikenEration/Portaalid/tree/main/atlaste-portaal",
       "github_pages_url": null,
-      "vercel_url": null,
+      "vercel_url": "https://atlaste-portaal.vercel.app",
       "visibility": "public",
-      "status": "planned",
-      "version": null,
-      "updated_at": null,
-      "zulip_channel": null
+      "status": "published",
+      "version": "f19f26350e7bb812f32b62f4cbab3de3742d5fb6",
+      "updated_at": "2026-12-19",
+      "zulip_channel": null,
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. Eraldi repo loomine ebaõnnestus GitHub Appi õiguste tõttu (403), seega elab pakett Portaalid repo alamkaustas. GitHub Pages vajab repo seadetes sisselülitamist/kontrolli."
     },
     {
       "id": "armastuse-kaardistus",
