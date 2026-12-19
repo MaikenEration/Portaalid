@@ -11,16 +11,16 @@ ega asenda arsti, psühholoogi ega kriisiabi (112, ohvriabi 116 006).
 - `data.json` — sama andmestik masinloetavalt
 - Keskus: https://github.com/MaikenEration/Portaalid
 
-Seis 2026-12-19 11:43 Europe/Tallinn (avalik pakett v0.1): registri
-snapshot'is 975 kirjet, avalikus paketis **973 kirjet** ja 973 unikaalset
-põhi-süvalinki, 2424 kontekstilingu esinemist (2129 unikaalset). Iga kirje
+Seis 2026-12-19 15:49 Europe/Tallinn (avalik pakett v0.2): registri
+snapshot'is 1031 kirjet, avalikus paketis **1029 kirjet** ja 1029 unikaalset
+põhi-süvalinki, 2889 kontekstilingu esinemist (2324 unikaalset). Iga kirje
 juures on alglugu, autor/organisatsioon, kanal, täpne süvalink URL-tekstina,
 lisalingid kontekstiga, eraldi kuupäevad (allika avaldamine, kogumine, portaali
 lisamine, uuendus), ring/sektsioon/perspektiiv, tõenduse tugevus ja piirid,
 märksõnad, hashtagid, markerid ja lingi staatus.
 
 Piirangud ja ausus: duplikaadid INT-082 ja INT-894 on ühendatud vastavalt
-INT-386 ja INT-399 alla ega ilmu eraldi kirjetena; 29 kirjel on lingi staatus
+INT-386 ja INT-399 alla ega ilmu eraldi kirjetena; 30 kirjel on lingi staatus
 märgitud taastamist vajavana; URL-e ei oletata kunagi ja kõiki välislinke ei ole
 elavalt testitud. Sisu algallikas on portaali baas/register; see on selle
 puhastatud avalik pakett — sisemisi töölogisid, mustandeid, auditijärjekordi,
