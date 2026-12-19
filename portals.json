@@ -166,15 +166,16 @@
       "name": "Vaimse tervise portaal",
       "group": "teema",
       "space_slug": "vaimse-tervise-portaal",
-      "repo": "vaimse-tervise-portaal",
-      "repo_url": null,
+      "repo": "Portaalid/vaimse-tervise-portaal",
+      "repo_url": "https://github.com/MaikenEration/Portaalid/tree/main/vaimse-tervise-portaal",
       "github_pages_url": null,
-      "vercel_url": null,
+      "vercel_url": "https://vaimse-tervise-portaal.vercel.app",
       "visibility": "public",
-      "status": "planned",
-      "version": null,
-      "updated_at": null,
-      "zulip_channel": null
+      "status": "published",
+      "version": "015d5959dbb3e7172eb903ed797c52e9c73da5f4",
+      "updated_at": "2026-12-19",
+      "zulip_channel": "#tervis/vaimne-tervis",
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. 1640 kirjet; 13 taastamata linki ja puuduvad autorid ausalt märgitud. Eraldi repo loomine on GitHub Appi õiguste tõttu blokeeritud (403), pakett elab Portaalid repo alamkaustas. Vercel deploy git-allikast samast commitist. GitHub Pages vajab repo seadetes sisselülitamist."
     },
     {
       "id": "vaimse-intellekti-kaardistus",
