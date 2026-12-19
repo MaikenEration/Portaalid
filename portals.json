@@ -272,14 +272,14 @@
       "group": "teema",
       "space_slug": "patriootlikkuse-ja-riikluse-kaardistus",
       "repo": "patriootlikkuse-ja-riikluse-kaardistus",
-      "repo_url": null,
+      "repo_url": "https://github.com/MaikenEration/Portaalid/tree/main/patriootlikkuse-ja-riikluse-kaardistus",
       "github_pages_url": null,
-      "vercel_url": null,
+      "vercel_url": "https://patriootlikkuse-ja-riikluse-kaardis.vercel.app",
       "visibility": "public",
-      "status": "planned",
-      "version": null,
-      "updated_at": null,
-      "zulip_channel": null
+      "status": "published",
+      "version": "2026-12-19",
+      "updated_at": "2026-12-19",
+      "zulip_channel": "#patriootlikkus-ja-riiklus"
     },
     {
       "id": "laste-meedia-portaal",
