@@ -251,3 +251,12 @@ ning lingi staatus. URL-e ei oletata; taastamata lingid märgitakse ausalt.
 - Ei vii sisemisi baase, timereid ega tundlikke andmeid avalikku reposse.
 - Ei sega teemasid: iga portaal, repo, kanal ja baas jääb oma teema juurde;
   keskregister hoiab ainult aadresse ja olekut, mitte teemade sisu.
+
+## Keskregistri ühe kirjutaja reegel (2026-12-19)
+
+Maiken kinnitas 2026-12-19: `portals.json` keskregistrit uuendatakse ainult
+kaugseisu (GitHubi Portaalid repo praegune `portals.json`) värskelt lugedes
+ja oma muudatust sellega ühendades. Kohaliku vana koopia pealt kogu faili
+ülekirjutamine on keelatud, sest see kustutab teiste lõimede kirjed.
+Pärast pushi loetakse register tagasi ja kontrollitakse, et ükski elus
+portaal ei kadunud.
