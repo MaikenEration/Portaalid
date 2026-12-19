@@ -1,0 +1,182 @@
+{
+  "id": "laste-meedia-portaal",
+  "title": "Laste meedia portaal",
+  "subtitle": "Eesti laste, noorte ja perede meedia koondülevaade",
+  "level": "summary-only",
+  "updated": "2026-12-19",
+  "snapshot": "2026-12-19 11:04 Europe/Tallinn",
+  "timezone": "Europe/Tallinn",
+  "method": "Kategooria on baasikirje esmane kategooria; loendatud on kogutud baasikirjed, mitte kogu Eesti meedia. Jaotus peegeldab nii meediapilti kui kogumise fookust (jõuluhooaeg, korraldajate postitused).",
+  "counts": {
+    "base_entries": 293,
+    "deep_dives": 123,
+    "reports": 121
+  },
+  "categories": [
+    {
+      "name": "Haridus ja kool",
+      "count": 60
+    },
+    {
+      "name": "Kultuur, sport ja vaba aeg",
+      "count": 50
+    },
+    {
+      "name": "Pere ja vanemlus",
+      "count": 48
+    },
+    {
+      "name": "Tervis ja vaimne tervis",
+      "count": 45
+    },
+    {
+      "name": "Turvalisus ja kaitse",
+      "count": 30
+    },
+    {
+      "name": "Ühiskond ja poliitika",
+      "count": 26
+    },
+    {
+      "name": "Digikeskkond",
+      "count": 16
+    },
+    {
+      "name": "Raha ja toimetulek",
+      "count": 9
+    },
+    {
+      "name": "Kriisid ja eriolukorrad",
+      "count": 4
+    },
+    {
+      "name": "Laste enda hääl ja loovus",
+      "count": 2
+    },
+    {
+      "name": "Meedia ise",
+      "count": 2
+    },
+    {
+      "name": "Loodus ja keskkond",
+      "count": 1
+    }
+  ],
+  "patterns": [
+    "Detsembri voog on jõulu- ja kogukonnakeskne; laps on enamasti osaleja, tarbija või statistika, lapse enda hääl on napp.",
+    "Struktuursed teemad (koolivõrk, õpetajate palk, elatis, digikeskkond) jõuavad meediasse ametlike kanalite ja vahendajate kaudu.",
+    "Abiinfo on lugudes sageli puudu või osaline; iga loo juurde kuulub abiinfo kontroll."
+  ],
+  "selected": [
+    {
+      "title": "Lasteaialapsi jäi sügisel iga kuuga vähemaks, ka tasuta Tallinnas",
+      "url": "https://hup.ee/p/lasteaialapsi-jai-sygisel-iga-kuuga-vahemaks/",
+      "note": "EHIS: 1.12.2026 lasteaiarühmades 60 863 last, Eesti −6,6% aastaga, Tallinn −9,4%",
+      "channel": "hup.ee (EHIS andmed)",
+      "categories": [
+        "Haridus ja kool",
+        "Ühiskond ja poliitika"
+      ],
+      "collected_date": "2026-12-14",
+      "updated_date": "2026-12-14",
+      "link_status": "olemas, kontrollitud 14.12.2026",
+      "tags": [
+        "lasteaed",
+        "alusharidus",
+        "EHIS",
+        "sündimus",
+        "demograafia"
+      ]
+    },
+    {
+      "title": "Laste vaimne tervis vajab tehisaru ajastul erilist kaitset",
+      "url": "https://ajakiri.ut.ee/laste-vaimne-tervis-vajab-tehisaru-ajastul-erilist-kaitset/",
+      "note": "EU Kids Online Eesti 2025: ligikaudu kaks kolmandikku 9–16-aastastest kasutab generatiivset tehisaru",
+      "channel": "Universitas Tartuensis",
+      "categories": [
+        "Digikeskkond",
+        "Tervis ja vaimne tervis"
+      ],
+      "collected_date": "2026-12-14",
+      "updated_date": "2026-12-14",
+      "link_status": "olemas, kontrollitud 14.12.2026",
+      "tags": [
+        "EU Kids Online",
+        "tehisaru",
+        "laste vaimne tervis",
+        "meediapädevus"
+      ]
+    },
+    {
+      "title": "Uuring: Eesti elanikud toetavad digikeskkondade kahjuliku mõju vähendamist, kuid rõhutavad perede vastutust",
+      "url": "https://valitsus.ee/uudised/uuring-eesti-elanikud-toetavad-digikeskkondade-kahjuliku-moju-vahendamist-kuid-rohutavad",
+      "note": "Riigikantselei seire: 91% nõustub, et paljud noored veedavad digikeskkondades heaolule kasulikust rohkem aega",
+      "channel": "Valitsus.ee / Riigikantselei seire",
+      "categories": [
+        "Digikeskkond",
+        "Ühiskond ja poliitika"
+      ],
+      "collected_date": "2026-12-14",
+      "updated_date": "2026-12-14",
+      "link_status": "olemas, kontrollitud 14.12.2026",
+      "tags": [
+        "digikeskkond",
+        "digikahju",
+        "ekraaniaeg",
+        "pere vastutus",
+        "avaliku arvamuse seire"
+      ]
+    },
+    {
+      "title": "Riigi roll lapse ülalpidamise tagamisel, kui üks vanem ei täida oma kohustust",
+      "url": "https://www.riigikontroll.ee/auditiaruanded/riigi-roll-lapse-ulalpidamise-tagamisel-kui-uks-vanem-ei-taida-oma-kohustust",
+      "note": "Riigikontrolli audit: täitemenetluse ajal makstud elatisabist on tagasi saadud ligikaudu 5%",
+      "channel": "Riigikontroll",
+      "categories": [
+        "Pere ja vanemlus",
+        "Raha ja toimetulek",
+        "Ühiskond ja poliitika"
+      ],
+      "collected_date": "2026-12-14",
+      "updated_date": "2026-12-14",
+      "link_status": "kinnitatud URL, auditi leht kontrollitud 14.12.2026",
+      "tags": [
+        "elatisabi",
+        "ülalpidamiskohustus",
+        "Riigikontrolli audit",
+        "laste toimetulek"
+      ]
+    }
+  ],
+  "help": [
+    {
+      "name": "Lasteabi",
+      "value": "116 111"
+    },
+    {
+      "name": "Hädaabi",
+      "value": "112"
+    },
+    {
+      "name": "Kadunud laste abitelefon",
+      "value": "116 000"
+    }
+  ],
+  "privacy": "Alaealisi ei identifitseerita. Tundlikud juhtumid ainult anonüümselt ja koondina. See pakett sisaldab ainult üldkokkuvõtet, mitte baasi toorandmeid.",
+  "name": "Laste meedia portaal",
+  "group": "meedia",
+  "space_slug": "laste-meedia-portaal",
+  "repo": "laste-meedia-portaal",
+  "repo_url": null,
+  "github_pages_url": null,
+  "vercel_url": null,
+  "visibility": "summary-only",
+  "status": "planned",
+  "zulip_channel": "#laps",
+  "zulip_topic": "leiud",
+  "hashtags_proposed": [
+    "#lasteMeedia",
+    "#lapsedJaPered",
+    "#EestiMeedia"
+  ]
+}
