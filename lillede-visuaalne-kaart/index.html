@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lillede visuaalne kaart — portaal</title>
+<meta name="description" content="Reklaamivaba eestikeelne lillede portaal: kontrollitud leiud, algallikad, süvalingid, kuupäevad ja tõenduse piirid.">
+<style>
+:root{--bg:#fbf7ef;--card:#fffdf8;--ink:#2c2418;--muted:#6f6250;--accent:#9a3d63;--accent2:#3f6b4f;--line:#e7dcc8}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+header{padding:2.2rem 1.2rem 1.4rem;text-align:center;background:radial-gradient(circle at 50% -20%,#f3d9e2,transparent 60%)}
+h1{margin:.2rem 0;font-size:clamp(1.9rem,5vw,3rem);font-weight:normal}
+.sub{color:var(--muted);max-width:44rem;margin:.4rem auto}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.85rem;color:var(--muted);background:var(--card)}
+nav{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;font-size:.95rem}
+a{color:var(--accent)}
+.controls{max-width:62rem;margin:1rem auto;padding:0 1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+input,select{font:inherit;padding:.55rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);color:var(--ink)}
+input{flex:1;min-width:12rem}
+main{max-width:62rem;margin:0 auto;padding:0 1rem 3rem;display:grid;gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem 1.2rem}
+.card h2{margin:.1rem 0 .4rem;font-size:1.25rem;font-weight:normal}
+.meta{color:var(--muted);font-size:.92rem;line-height:1.5}
+.ring{color:var(--accent2);font-size:.9rem}
+.tags{font-size:.88rem;color:var(--muted)}
+details{margin-top:.5rem}summary{cursor:pointer;color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;border-top:1px solid var(--line);font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">Piloot v0.1 · uuendatud 2026-12-19 · reklaamivaba</div>
+  <h1>🌸 Lillede visuaalne kaart</h1>
+  <p class="sub">Kontrollitud leiud lillede, taimede, botaanikaaedade, kultuuri ja looduskaitse kohta.
+  Iga kirje juures on algallikas, täpne süvalink, eraldi kuupäevad ja tõenduse piirid.</p>
+  <nav>
+    <a href="https://github.com/MaikenEration/Portaalid">Portaalide keskus</a>
+    <a href="https://github.com/MaikenEration/Portaalid/tree/main/lillede-visuaalne-kaart">GitHubi repo</a>
+    <a href="data.json">Andmed (JSON)</a>
+  </nav>
+</header>
+<div class="controls">
+  <input id="q" type="search" placeholder="Otsi pealkirja, liiki, märksõna…" aria-label="Otsing">
+  <select id="ring" aria-label="Ring"><option value="">Kõik ringid</option></select>
+  <select id="sort" aria-label="Sorteerimine">
+    <option value="added-desc">Portaali lisatud: uuemad ees</option>
+    <option value="added-asc">Portaali lisatud: vanemad ees</option>
+    <option value="pub-desc">Avaldatud: uuemad ees</option>
+    <option value="pub-asc">Avaldatud: vanemad ees</option>
+  </select>
+</div>
+<main id="list"><p class="meta">Laen kirjeid…</p></main>
+<footer>
+  Sisu algallikas on lillede portaali baas/register; see leht on selle kontrollitud avalik väljavõte.
+  GitHubi ja Verceli versioon kasutavad sama andmestikku.
+</footer>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let entries=[];
+function render(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const ring=document.getElementById('ring').value;
+  const sort=document.getElementById('sort').value;
+  let rows=entries.filter(e=>(!ring||e.ring===ring)&&(!q||JSON.stringify(e).toLowerCase().includes(q)));
+  const key=sort.startsWith('pub')?'published':'portal_added';
+  rows.sort((a,b)=>sort.endsWith('asc')?String(a[key]).localeCompare(String(b[key])):String(b[key]).localeCompare(String(a[key])));
+  document.getElementById('list').innerHTML =
+    `<p class="meta">${rows.length} kirjet</p>` + rows.map(e=>`
+    <article class="card">
+      <div class="ring">${esc(e.ring)}</div>
+      <h2><a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a></h2>
+      <div class="meta">Originaal: <em>${esc(e.original_title)}</em><br>
+      Autor/organisatsioon: ${esc(e.author)} · Kanal: ${esc(e.channel)}<br>
+      Avaldatud: ${esc(e.published)} · Kogutud: ${esc(e.collected)} · Portaali lisatud: ${esc(e.portal_added)} · Uuendatud: ${esc(e.updated)}<br>
+      Lingi staatus: ${esc(e.link_status)} · Süvalink: <a href="${esc(e.url)}" rel="noopener">${esc(e.url)}</a></div>
+      <details><summary>Tõendus, kontekst ja märksõnad</summary>
+        <p class="meta"><strong>Tõenduse tugevus ja piirid:</strong> ${esc(e.evidence)}</p>
+        <p class="meta"><strong>Kontekst ja lisalingid:</strong> ${esc(e.context_links)}</p>
+        <p class="tags">${esc(e.keywords)}<br>${esc(e.hashtags)}</p>
+      </details>
+    </article>`).join('');
+}
+fetch('data.json').then(r=>r.json()).then(d=>{
+  entries=d.entries;
+  const sel=document.getElementById('ring');
+  [...new Set(entries.map(e=>e.ring))].sort().forEach(r=>{
+    const o=document.createElement('option');o.value=r;o.textContent=r;sel.appendChild(o);});
+  render();
+}).catch(()=>{document.getElementById('list').innerHTML='<p class="meta">Andmete laadimine ebaõnnestus.</p>';});
+['q','ring','sort'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+</script>
+</body>
+</html>
