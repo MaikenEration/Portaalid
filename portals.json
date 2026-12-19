@@ -212,15 +212,16 @@
       "name": "Teadvuse ja perspektiivi kaardistus",
       "group": "teema",
       "space_slug": "teadvuse-ja-perspektiivi-kaardistus",
-      "repo": "teadvuse-ja-perspektiivi-kaardistus",
-      "repo_url": null,
+      "repo": "Portaalid/teadvuse-ja-perspektiivi-kaardistus",
+      "repo_url": "https://github.com/MaikenEration/Portaalid/tree/main/teadvuse-ja-perspektiivi-kaardistus",
       "github_pages_url": null,
-      "vercel_url": null,
+      "vercel_url": "https://teadvuse-ja-perspektiivi-kaardistus.vercel.app",
       "visibility": "public",
-      "status": "planned",
-      "version": null,
-      "updated_at": null,
-      "zulip_channel": null
+      "status": "live",
+      "version": "e7698fd48f1f8482a192f2f95fcaac7a32d7ad8d",
+      "updated_at": "2026-12-19",
+      "zulip_channel": null,
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. Pakett elab Portaalid repo alamkaustas; Vercel on failipõhine production deployment samast paketist. GitHub Pages vajab repo seadetes sisselülitamist/kontrolli."
     },
     {
       "id": "intiimsuse-ja-rahulduse-kaardistus",
