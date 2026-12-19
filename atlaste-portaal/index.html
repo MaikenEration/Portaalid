@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="et"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlaste portaal — üheteistkümne teema elav atlas</title>
+<meta name="description" content="Armastus, lilled, naiste uuenemine, taimetoit, tervis, intellekt, teadvus, intiimsus, ilu ja patriootlikkus — kuue ringiga atlas allikate, kuupäevade ja märksõnadega. Reklaamivaba.">
+<style>
+:root{--bg:#faf7f2;--ink:#26221c;--muted:#6f675c;--card:#fff;--line:#e6ded2;--accent:#8a5a2b}
+@media(prefers-color-scheme:dark){:root{--bg:#171512;--ink:#efe9df;--muted:#a89d8d;--card:#211e1a;--line:#37312a;--accent:#d9a45b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+header{padding:3rem 1.25rem 1.5rem;text-align:center}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 .4rem;font-weight:500;letter-spacing:.02em}
+.sub{color:var(--muted);max-width:44rem;margin:0 auto}
+.stats{color:var(--accent);margin-top:1rem;font-size:.95rem}
+main{max-width:62rem;margin:0 auto;padding:0 1.25rem 4rem}
+.controls{position:sticky;top:0;background:var(--bg);padding:.8rem 0;border-bottom:1px solid var(--line);display:flex;gap:.5rem;flex-wrap:wrap;z-index:2}
+input,select,button{font:inherit;font-size:.95rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+input{flex:1;min-width:10rem}button{cursor:pointer}button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.25rem .8rem;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:1.2rem 0}
+.ring{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.8rem}
+.ring b{display:block}.ring span{color:var(--muted);font-size:.88rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.2rem 1.3rem;margin:1rem 0}
+article h2{margin:.2rem 0 .5rem;font-size:1.35rem;font-weight:500}
+.meta{color:var(--muted);font-size:.88rem}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem;margin:.15rem .2rem 0 0;font-size:.82rem;cursor:pointer}
+.ctx{border-left:3px solid var(--accent);padding-left:.9rem;color:var(--muted)}
+.src{font-size:.92rem}.src a{color:var(--accent);word-break:break-all}
+.warn{color:#b3541e;font-size:.9rem}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+a{color:var(--accent)}
+</style></head><body>
+<header><h1>Atlaste portaal</h1>
+<p class="sub">Üheteistkümne teema elav atlas kuues ringis: alus, ajalugu, fundament, kultuurid, allikad ja meedia ning elav voog. Iga leid kannab konteksti, märksõnu, allikaviiteid ja kuupäevi. Reklaamivaba.</p>
+<p class="stats" id="stats"></p></header>
+<main>
+<div class="controls">
+<input id="q" type="search" placeholder="Otsi pealkirjast, tekstist, märksõnast…" aria-label="Otsing">
+<select id="ring" aria-label="Ring"><option value="">Kõik ringid</option></select>
+<button id="chrono" type="button">Kronoloogiline</button>
+<button id="srcbtn" type="button">Allikate kaart</button>
+</div>
+<div class="chips" id="themes"></div>
+<section class="rings" id="rings"></section>
+<section id="list"></section>
+</main>
+<footer>Atlaste portaal · Maiken-e-ration · andmed eksporditud 19.12.2026 · taastamata lingid on ausalt märgitud</footer>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=s=>s?String(s).slice(0,10):'kuupäev teadmata';
+let D=null,theme='',chrono=false,showSrc=false;
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init();render();});
+function init(){
+ document.getElementById('stats').textContent=`${D.stats.posts} postitust · ${D.stats.sources} allikat · ${D.stats.themes} teemat · ${D.stats.rings} ringi`;
+ const th=document.getElementById('themes');
+ th.innerHTML='<span class="chip on" data-t="">Kõik teemad</span>'+D.themes.map(t=>`<span class="chip" data-t="${esc(t.slug)}">${esc(t.name)} (${t.postCount})</span>`).join('');
+ th.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;theme=c.dataset.t;[...th.children].forEach(x=>x.classList.toggle('on',x===c));render();};
+ const rg=document.getElementById('ring');
+ D.rings.forEach(r=>rg.insertAdjacentHTML('beforeend',`<option value="${r.ring}">Ring ${r.ring}: ${esc(r.name)}</option>`));
+ document.getElementById('rings').innerHTML=D.rings.map(r=>`<div class="ring"><b>Ring ${r.ring}: ${esc(r.name)}</b><span>${esc(r.desc)} · ${r.postCount} postitust</span></div>`).join('');
+ document.getElementById('q').oninput=render;rg.onchange=render;
+ const cb=document.getElementById('chrono');cb.onclick=()=>{chrono=!chrono;cb.classList.toggle('on',chrono);render();};
+ const sb=document.getElementById('srcbtn');sb.onclick=()=>{showSrc=!showSrc;sb.classList.toggle('on',showSrc);render();};
+ document.getElementById('list').onclick=e=>{const t=e.target.closest('.tag');if(t){document.getElementById('q').value=t.dataset.k;render();window.scrollTo({top:0,behavior:'smooth'});}};
+}
+function srcLine(s){
+ const title=esc(s.title||s.name||'Allikas');
+ const link=s.url?`<a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>`:'<span class="warn">täpne link taastamata</span>';
+ return `<div class="src">• ${title}${s.author?' — '+esc(s.author):''}<br>${link}<br><span class="meta">avaldatud: ${day(s.publishedAt)} · kogutud: ${day(s.collectedAt)} · lisatud: ${day(s.addedAt)}${s.linkStatus?' · staatus: '+esc(s.linkStatus):''}</span></div>`;
+}
+function render(){
+ if(!D)return;
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const ring=document.getElementById('ring').value;
+ const list=document.getElementById('list');
+ if(showSrc){
+  const items=D.sources.filter(s=>!q||JSON.stringify(s).toLowerCase().includes(q));
+  list.innerHTML=`<p class="meta">${items.length} allikat</p>`+items.map(s=>`<article><h2>${esc(s.name)}</h2>
+   <p class="meta">${esc(s.category||'')}${s.author?' · '+esc(s.author):''} · kogutud ${day(s.collectedAt)} · staatus: ${esc(s.linkStatus||'teadmata')}</p>
+   ${s.note?`<p>${esc(s.note)}</p>`:''}
+   ${s.url?`<p class="src"><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a></p>`:'<p class="warn">Täpne link taastamata.</p>'}
+   ${(s.keywords||[]).map(k=>`<span class="tag" data-k="${esc(k)}">#${esc(k)}</span>`).join('')}</article>`).join('');
+  return;
+ }
+ let posts=D.posts.filter(p=>(!theme||p.themeSlug===theme)&&(!ring||String(p.ring)===ring)&&(!q||JSON.stringify(p).toLowerCase().includes(q)));
+ posts.sort((a,b)=>chrono?String(a.createdAt).localeCompare(String(b.createdAt)):String(b.createdAt).localeCompare(String(a.createdAt)));
+ const tname=Object.fromEntries(D.themes.map(t=>[t.slug,t.name]));
+ const rname=Object.fromEntries(D.rings.map(r=>[r.ring,r.name]));
+ list.innerHTML=`<p class="meta">${posts.length} postitust${chrono?' · vanimast uusimani':' · uusimast vanimani'}</p>`+posts.map(p=>`<article>
+  <p class="meta">${esc(tname[p.themeSlug]||p.themeSlug)} · ring ${p.ring} ${esc(rname[p.ring]||'')} · ${esc(p.kind||'')} · lisatud ${day(p.createdAt)}${p.updatedAt&&p.updatedAt!==p.createdAt?' · uuendatud '+day(p.updatedAt):''}</p>
+  <h2>${esc(p.title)}</h2>
+  ${String(p.body||'').split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}
+  ${p.context?`<p class="ctx">${esc(p.context)}</p>`:''}
+  ${(p.keywords||[]).map(k=>`<span class="tag" data-k="${esc(k)}">#${esc(k)}</span>`).join('')}
+  ${(p.hashtags||[]).map(k=>`<span class="tag" data-k="${esc(String(k).replace(/^#/,''))}">${esc(String(k).startsWith('#')?k:'#'+k)}</span>`).join('')}
+  ${p.evidence?`<p class="meta">Tõendus (${esc(p.evidence.kind||'')}): ${esc(p.evidence.strength||'')} ${p.evidence.limits?'Piirid: '+esc(p.evidence.limits):''}</p>`:''}
+  ${p.sources&&p.sources.length?`<h3>Allikad</h3>${p.sources.map(srcLine).join('')}`:'<p class="warn">Allikaviide taastamata — postitus on taastamisjärjekorras.</p>'}
+  ${p.contextLinks&&p.contextLinks.length?`<h3>Kontekstilingid</h3>${p.contextLinks.map(l=>`<div class="src">• ${esc(l.label)} (${esc(l.relation||'seos')}): <a href="${esc(l.url)}" rel="noopener">${esc(l.url)}</a></div>`).join('')}`:''}
+ </article>`).join('');
+}
+</script></body></html>
