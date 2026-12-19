@@ -5,7 +5,7 @@
 Teemad: armastus; lilled ja aiad; naiste uuenemine; taimetoit; füüsiline tervis; vaimne tervis; vaimne intellekt; teadvus; intiimsus; ilu ja välimus; patriootlikkus ja riiklus.
 
 - `index.html` — staatiline avalik leht otsingu, teema- ja ringifiltrite, kronoloogilise vaate ja allikate kaardiga.
-- `data.json` — portaali andmete peegel (postitused konteksti, märksõnade, allikaviidete täpsete URL-ide ja kuupäevadega; allikate kaart; teemad; ringid; workerite kirjeldused).
+- `data.json` — andmete manifest (teemad, ringid, workerite kirjeldused, statistika) koos osade loendiga; `posts-*.json` — postitused konteksti, märksõnade, allikaviidete täpsete URL-ide ja kuupäevadega; `sources-*.json` — allikate kaart.
 
 Eksporditud 2026-12-19 seisuga: 86 postitust, 117 allikat. 44 postitusel on allikaviide veel taastamata ja see on lehel ausalt märgitud; URL-e ei ole välja mõeldud. Reklaamivaba. Tundlikud teemad on ainult üldkokkuvõttena.
 
