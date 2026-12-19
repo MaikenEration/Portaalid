@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patriootlikkuse ja riikluse kaardistus</title>
+<meta name="description" content="Elav eestikeelne portaal patriootlikkuse ja riikluse teemal: ringid, ajalugu, kultuur, meediakanalite kaart, uudised ja leiud täpsete süvalinkidega.">
+<style>
+:root{--bg:#f7f4ec;--ink:#17233b;--muted:#5b6577;--card:#fffdf7;--line:#ddd3bd;--accent:#1d4e89;--accent2:#b78a2e}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+header{padding:3rem 1.2rem 2rem;text-align:center;background:linear-gradient(180deg,#12294d,#1d4e89);color:#fff}
+header h1{margin:.2rem 0;font-size:clamp(1.8rem,5vw,3.2rem)}header p{max-width:760px;margin:.6rem auto;color:#dbe7f5;line-height:1.55}
+.rings{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:1rem}.rings span{border:1px solid #ffffff55;border-radius:999px;padding:.3rem .7rem;font-size:.85rem}
+main{max-width:1080px;margin:0 auto;padding:1.2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1rem 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}.stat b{font-size:1.7rem;color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}input,select{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;background:#fff}input{flex:1;min-width:220px}
+article{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent2);border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0}
+article h2{font-size:1.12rem;margin:.1rem 0 .45rem;line-height:1.35}.meta{color:var(--muted);font-size:.88rem;line-height:1.5}
+a{color:var(--accent);word-break:break-all}.ctx{line-height:1.55;margin:.55rem 0}.tag{display:inline-block;background:#eaf0f8;border-radius:999px;padding:.12rem .55rem;font-size:.78rem;margin-right:.3rem}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;line-height:1.6}button{font:inherit;padding:.65rem 1rem;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+</style></head><body>
+<header><div>🇪🇪 Maikeni portaalid</div><h1>Patriootlikkuse ja riikluse kaardistus</h1>
+<p>Turvaline, kriitiline ja kaasav kuuluvus: ringid inimesest ja igapäevaelust kultuuri, riigi, liitude ning tulevikuni. Iga leid täpse süvalingi, eraldi kuupäevade ja tõenduse piiridega — URL-e ei oletata.</p>
+<div class="rings"><span>1 Inimene</span><span>2 Suhted</span><span>3 Koht</span><span>4 Kultuur</span><span>5 Riik</span><span>6 Institutsioonid</span><span>7 Liidud</span><span>8 Inimkond ja tulevik</span></div></header>
+<main>
+<section class="stats" id="stats"></section>
+<div class="controls"><input id="q" type="search" placeholder="Otsi pealkirja, autorit, kanalit, märksõna…">
+<select id="st"><option value="">Kõik lingistaatused</option><option>kontrollitud</option><option>kontrollitud osaliselt</option><option>taastamata</option><option>kontrollimata</option></select>
+<select id="sort"><option value="new">Uusimad ees</option><option value="old">Vanemad ees</option></select></div>
+<p class="meta" id="count"></p><section id="list"></section>
+<p style="text-align:center"><button id="more">Näita rohkem</button></p>
+</main>
+<footer>Baas on tõe allikas; see leht on avalik peegel samast andmestikust.<br>
+<a href="https://github.com/MaikenEration/Portaalid">Portaalide keskus GitHubis</a> · Reklaamivaba · Uuendatud 2026-12-19</footer>
+<script>
+let items=[],shown=60;
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function statusGroup(s){s=(s||'').toLowerCase();return s.startsWith('kontrollitud osaliselt')?'kontrollitud osaliselt':s.startsWith('kontrollitud')?'kontrollitud':s.includes('taastamata')?'taastamata':s.includes('kontrollimata')?'kontrollimata':'muu'}
+function render(){
+ const q=document.getElementById('q').value.toLowerCase(),st=document.getElementById('st').value,sort=document.getElementById('sort').value;
+ let f=items.filter(i=>(!st||statusGroup(i.link_status)===st)&&(!q||JSON.stringify(i).toLowerCase().includes(q)));
+ f.sort((a,b)=>sort==='new'?(b.collected||b.published||'').localeCompare(a.collected||a.published||''):(a.collected||a.published||'').localeCompare(b.collected||b.published||''));
+ document.getElementById('count').textContent='Leitud '+f.length+' kirjet, näitan '+Math.min(shown,f.length)+'.';
+ document.getElementById('list').innerHTML=f.slice(0,shown).map(i=>`<article>
+ <h2>${esc(i.title||i.original_title||i.id)}</h2>
+ <div class="meta">${i.original_title&&i.original_title!==i.title?'Alglugu: '+esc(i.original_title)+'<br>':''}
+ ${esc(i.author)}${i.channel?' · '+esc(i.channel):''}<br>
+ Avaldatud: ${esc(i.published||'—')} · Kogutud: ${esc(i.collected||'—')} · Portaali lisatud: ${esc(i.portal_added||'—')}</div>
+ ${i.context?'<p class="ctx">'+esc(i.context)+'</p>':''}
+ ${(i.urls&&i.urls.length)?i.urls.map(u=>'<p><a href="'+esc(u)+'" rel="noopener">'+esc(u)+'</a></p>').join(''):'<p class="meta">Süvalink taastamata — auditi järjekorras, URL-i ei oletata.</p>'}
+ <span class="tag">${esc(statusGroup(i.link_status))}</span>${i.worker?'<span class="tag">'+esc(i.worker)+'</span>':''}
+ </article>`).join('');
+ document.getElementById('more').style.display=f.length>shown?'':'none';
+}
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>fetch('https://raw.githubusercontent.com/MaikenEration/Portaalid/main/patriootlikkuse-ja-riikluse-kaardistus/data.json').then(r=>r.json())).then(d=>{items=d.items;
+ document.getElementById('stats').innerHTML=
+ `<div class="stat"><b>${d.meta.records}</b><br>kirjet baasis</div>
+  <div class="stat"><b>${d.meta.with_url}</b><br>täpse süvalingiga</div>
+  <div class="stat"><b>${d.meta.link_status['kontrollitud']||0}</b><br>kontrollitud linki</div>
+  <div class="stat"><b>${d.meta.link_status['taastamata']||0}</b><br>taastamata, järjekorras</div>`;
+ render();});
+['q','st','sort'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{shown=60;render()}));
+document.getElementById('more').onclick=()=>{shown+=60;render()};
+</script></body></html>

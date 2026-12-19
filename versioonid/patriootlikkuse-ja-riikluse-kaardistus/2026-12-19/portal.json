@@ -1,0 +1,16 @@
+{
+  "name": "Patriootlikkuse ja riikluse kaardistus",
+  "slug": "patriootlikkuse-ja-riikluse-kaardistus",
+  "language": "et",
+  "updated_at": "2026-12-19",
+  "records": 1154,
+  "with_url": 1154,
+  "link_status": {
+    "kontrollitud": 474,
+    "kontrollitud osaliselt": 672,
+    "taastamata": 8
+  },
+  "centre": "https://github.com/MaikenEration/Portaalid",
+  "zulip_channel": "#patriootlikkus-ja-riiklus",
+  "note": "Baas on tõe allikas; see avalik pakett on kureeritud staatiline peegel samast andmestikust. Sisemised worker-märkmed on avalikust alamhulgast välja jäetud (register säilitab ajaloo). URL-e ei oletata; taastamata lingid on staatuses nähtavad. Parandus 2026-12-19: mitu süvalinki real on eraldi urls-loendis."
+}
