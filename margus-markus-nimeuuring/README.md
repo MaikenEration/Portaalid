@@ -2,6 +2,8 @@
 
 Eestikeelne nimeuuring avalikest allikatest (koostatud 2026-12-19) koos ingliskeelse audioga (u 3:14).
 
+Laiendatud 2026-12-19: lisatud variandid kultuuride kaupa, sugulased ja libasugulased ning jaotis sellest, mis saab nimest, kui kultuur ei häälda R-i (Maleko, Marukusu, Mǎkè, Magus), koos uute allikatega.
+
 - `index.html` — leht: uuring, allikad täpsete linkidega, audiomängija ja audiotekst.
 - `margus-markus-avalik-uuring-2026-12-19.md` — uuringu tekst.
 - `margus-markus-audio-tekst-2026-12-19.txt` — ingliskeelne audiotekst.

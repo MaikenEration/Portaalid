@@ -35,11 +35,33 @@ Margus ja Markus on sama nimeperekond. Alus on ladina **Marcus**.
 - Naisvormid olid Marca ja Marcia. Samast tüvest tekkisid gens Marcia ja cognomen Marcellus.
 - Kristlikus traditsioonis kandis nime evangelist Markus; tema püha 25. aprillil ongi nimepäeva alus.
 
-## Variandid maailmas
+## Variandid maailmas — kultuuride seosed
 
-Marcus (ladina), Markus (saksa, skandinaavia, soome, eesti), Margus (eesti), Mark (inglise), Marco (itaalia), Marcos (hispaania ja portugali), Marc (prantsuse ja katalaani), Marek (poola ja tšehhi), Markku (soome), Márk (ungari), Markuss (läti).
+Sama Marcus on eri kultuurides saanud väga erineva kuju, sest iga keel kohandab nime oma häälikute ja kirjaviisiga:
 
-Markus on mujal väga levinud: Saksamaal, Šveitsis ja Austrias oli ta 1960.–1970. aastatel tipunimede seas; Soomes on Markus-nimelisi mehi üle 27 000.
+- **Ladina ja romaani keeled:** Marcus (ladina), Marco (itaalia, hispaania, portugali), Marcos (hispaania, portugali), Marc (prantsuse, katalaani, kõmri), Marcu (rumeenia, korsika), Marcas (iiri, šoti gaeli), Margh (korni).
+- **Germani ja põhja keeled:** Mark (inglise, hollandi), Markus (saksa, skandinaavia, eesti, soome), Marcus (rootsi, norra, taani, inglise), Markús (islandi).
+- **Balti ja soome-ugri:** Margus, Marko, Marek, Markus (eesti); Markku, Marko, Markus (soome); Markuss, Mareks, Marks (läti); Markas (leedu); Márk (ungari).
+- **Slaavi keeled:** Marek (poola, tšehhi, slovaki, eesti), Marko (horvaadi, serbia, bulgaaria, makedoonia, sloveeni, ukraina), Mark (vene, ukraina, valgevene; kirillitsas Марк).
+- **Kreeka ja ida kristlus:** Markos (kreeka, Μάρκος; piiblikreeka), Markos (armeenia, Մարկոս), Markozi (gruusia, მარკოზი), Marqus (araabia, مرقس), Marqos (süüria/aramea), Markos (kopti).
+- **Aasia ja Vaikse ookeani kohandused:** Marukusu (jaapani, マルクス), Mǎkùsī (mandariini hiina, 马库斯; Mark on 马克 Mǎkè), Makeu (korea, 마크), Maleko (havai), Markus (indoneesia).
+
+### Sarnased nimed — sugulased ja libasugulased
+
+- **Päris sugulased samast tüvest:** Marcellus (Marcus'e vähendusvorm) → Marcel, Marcelo, Marceau; Marcius (perekonnanimi Marcus'est) → Marcia; naisvormid Marca ja Marcia.
+- **Sama Marsi-perekond, aga teine nimi:** Martin (Martinus, Marsist), Marius (võimalik seos Marsiga või ladina *mas, maris* „mees“), Marinus.
+- **Kõlalt sarnased, päritolult teised:** Magnus (ladina „suur“, Skandinaavias populaarne; kõlab Margusega sarnaselt, aga ei ole sama nimi), Margaret/Margot (kreeka *margarites* „pärl“), Maria/Marika/Marina (Maria perekond), Martha (aramea „emand“). Margus ei ole Magnus ega Margaret — ainult kõla petab.
+
+## Mis saab nimest, kui kultuur ei häälda R-i?
+
+R ei ole maailmas üks heli. Eri keeltes on see värisev (eesti, hispaania, itaalia, vene), ühe löögiga löökheli (jaapani, korea, hispaania *pero*), kurguheli (prantsuse, saksa, taani) või pehme lähenemisheli (inglise). Ja mõnes keeles R-i kas pole, see sulab L-iga kokku või kaob vokaali sisse. Nimega juhtub siis neli asja:
+
+1. **R kaob, vokaal pikeneb.** Mitte-rootilises inglise keeles (enamik Inglismaad, Austraalia, Uus-Meremaa) ei hääldata R-i vokaali järel enne kaashäälikut: Marcus kõlab /ˈmɑːkəs/ ehk umbes „maakös“, Mark /mɑːk/. Kirjapilt hoiab R-i alles, heli mitte. Sama juhtub eesti keeles mõtteliselt: Margus ilma R-ita on **Magus** — ja see on juba päris eesti sõna, „magus“ tähendab sweet. Markus ilma R-ita on **Makus**, Marco ilma R-ita **Mako**, Marek ilma R-ita **Maek**. Nimi ei kao, aga üks heli kannab kogu erinevust sõna ja nime vahel.
+2. **R muutub L-iks.** Havai keeles R-i ja S-i ei ole ning silp peab lõppema vokaaliga: Mark → **Maleko** (R→L, lõppu lisandus vokaal). Tai kõnekeeles asendub R sageli L-iga ja kaashäälikuühendis võib R hoopis kaduda; põhja-tai (kham mueang) pärisnimedes loetakse R-i L-ina, näiteks America → Amelika. Nii kõlaks Margus seal umbes **Malgus** ja Markus **Malkus**.
+3. **R ja L on üks heli.** Jaapani keeles eraldi L-i ei ole; üks löökheli katab mõlemad ja iga kaashäälikuühend vajab tugivokaali: Markus → **Marukusu** (マルクス), Marc → Maruku (マルク), Marco → Maruko (マルコ). Margus oleks samal loogikal **Marugusu** (マルグス). Koreas katab üks heli samuti R-i ja L-i eri positsioonides: Mark → Makeu (마크).
+4. **R sulab silbi sisse või saab oma silbi.** Mandariini hiina keeles silp ei saa lõppeda kaashäälikuga, seega saab lõpu-K oma silbi ja R kaob Mar- sisse: Mark → **马克 Mǎkè**, Marcus/Markus → **马库斯 Mǎkùsī**. Märk 马 tähendab üksi „hobune“, aga nimes valiti see heli, mitte tähenduse pärast.
+
+Kokkuvõte: kui R kaob, ei kao nimi. Ta kas pikeneb vokaaliks (Maakus), muutub L-iks (Maleko, Malkus), saab tugivokaalid ja uued silbid (Marukusu) või sulab teise silbi sisse (Mǎkè). Eesti keeles on kõige ilusam juhus: Margus miinus R on Magus.
 
 ## Allikate kvaliteet
 
@@ -55,3 +77,13 @@ Paljud nimelehed kordavad üksteist ja lisavad väljamõeldud tähendusi, numero
 - Markus (eesnimi): https://et.wikipedia.org/wiki/Markus_(eesnimi)
 - Marcus (praenomen): https://en.wikipedia.org/wiki/Marcus_(praenomen)
 - Marcus (name): https://en.wikipedia.org/wiki/Marcus_(name)
+- Marcus ja sugulasnimed eri keeltes: https://www.behindthename.com/name/marcus
+- Marcus'e sugupuu: https://www.behindthename.com/name/marcus/tree
+- Mark eri keeltes ja kirjades: https://en.wiktionary.org/wiki/Mark
+- Markus jaapani keeles (Marukusu): https://nazukekanji.com/names/markus/
+- Mark havai keeles (Maleko): https://hawaiiannamefinder.com/english/mark
+- Mark hiina keeles (马克 Mǎkè, R-i kadumine): https://chinesezodiac.com/my-name-in-chinese/mark
+- Tai R-i asendumine L-iga ja kadumine ühendeis: https://so04.tci-thaijo.org/index.php/LEARN/article/download/102699/82246
+- Kham mueang R→H, pärisnimedes R→L: https://blog.moradoklanna.com/en/kham-mueang-sound-shifts/
+- Mitte-rootiline inglise keel: https://encyclopedia.thefreedictionary.com/Rhotic+and+non-rhotic+accents
+- magus = sweet: https://www.yesti.ee/en/words/magus
