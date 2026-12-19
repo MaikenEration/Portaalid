@@ -364,6 +364,22 @@
       "updated_at": "2026-12-19",
       "zulip_channel": null,
       "note": "Summary-only pakett; GitHubi kaust on teismeliste-meedia, Verceli domeen kontrollitud 2026-12-19; registrikirje oli puudu."
+    },
+    {
+      "id": "margus-markus-nimeuuring",
+      "name": "Margus/Markus nimeuuring",
+      "group": "uuring",
+      "space_slug": null,
+      "repo": "Portaalid/margus-markus-nimeuuring",
+      "repo_url": "https://github.com/MaikenEration/Portaalid/tree/main/margus-markus-nimeuuring",
+      "github_pages_url": null,
+      "vercel_url": "https://margus-markus-nimeuuring.vercel.app",
+      "visibility": "public",
+      "status": "live",
+      "version": "096deb4223c5367dbdcbf8b5cd27a0a755752062",
+      "updated_at": "2026-12-19",
+      "zulip_channel": null,
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19: avalik nimeuuring ja ingliskeelne audio. Vercelis originaal-MP3 osadena, GitHubis audio lehe sisse manustatuna. GitHub Pages vajab repo seadetes sisselülitamist."
     }
   ],
   "github_account": {
