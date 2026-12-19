@@ -39,7 +39,8 @@
       "version": "f19f26350e7bb812f32b62f4cbab3de3742d5fb6",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. Eraldi repo loomine ebaõnnestus GitHub Appi õiguste tõttu (403), seega elab pakett Portaalid repo alamkaustas. GitHub Pages vajab repo seadetes sisselülitamist/kontrolli."
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. Eraldi repo loomine ebaõnnestus GitHub Appi õiguste tõttu (403), seega elab pakett Portaalid repo alamkaustas. GitHub Pages vajab repo seadetes sisselülitamist/kontrolli.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/atlaste-portaal/2026-12-19"
     },
     {
       "id": "armastuse-kaardistus",
@@ -84,7 +85,8 @@
       "status": "live",
       "version": "0.1-piloot",
       "updated_at": "2026-12-19",
-      "zulip_channel": null
+      "zulip_channel": null,
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/lillede-visuaalne-kaart/2026-12-19"
     },
     {
       "id": "naiste-uuenemise-kaardistus",
@@ -145,7 +147,8 @@
       "version": "1c3e5f7aaf09ab126e542bd53e020c092e0005c5",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19; registrikirje oli puudu."
+      "note": "GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19; registrikirje oli puudu.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/fuusilise-tervise-ja-treeningu-kaardistus/2026-12-19"
     },
     {
       "id": "vaimse-tervise-kaardistus",
@@ -176,7 +179,8 @@
       "version": "015d5959dbb3e7172eb903ed797c52e9c73da5f4",
       "updated_at": "2026-12-19",
       "zulip_channel": "#tervis/vaimne-tervis",
-      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. 1640 kirjet; 13 taastamata linki ja puuduvad autorid ausalt märgitud. Eraldi repo loomine on GitHub Appi õiguste tõttu blokeeritud (403), pakett elab Portaalid repo alamkaustas. Vercel deploy git-allikast samast commitist. GitHub Pages vajab repo seadetes sisselülitamist."
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. 1640 kirjet; 13 taastamata linki ja puuduvad autorid ausalt märgitud. Eraldi repo loomine on GitHub Appi õiguste tõttu blokeeritud (403), pakett elab Portaalid repo alamkaustas. Vercel deploy git-allikast samast commitist. GitHub Pages vajab repo seadetes sisselülitamist.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/vaimse-tervise-portaal/2026-12-19"
     },
     {
       "id": "vaimse-intellekti-kaardistus",
@@ -207,7 +211,8 @@
       "version": "013c16270a6c8dbd24b028cc05f0b694171fb776",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. 120 postitust, 498 allikat, 502 registrikirjet. Eraldi repo loomine on GitHub Appi õiguste tõttu blokeeritud (403), pakett elab Portaalid repo alamkaustas. GitHub Pages vajab repo seadetes sisselülitamist."
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. 120 postitust, 498 allikat, 502 registrikirjet. Eraldi repo loomine on GitHub Appi õiguste tõttu blokeeritud (403), pakett elab Portaalid repo alamkaustas. GitHub Pages vajab repo seadetes sisselülitamist.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/vaimse-intellekti-portaal/2026-12-19"
     },
     {
       "id": "teadvuse-ja-perspektiivi-kaardistus",
@@ -223,7 +228,8 @@
       "version": "0.2",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "Avalik pakett v0.2: 25 postitust, 314 allikat portaali loenduse järgi; GitHub commit 82b446806d6fc05f53da18564c4b6a044055626f, Vercel production dpl_FwGPU8krEiJJSsyoXWZZV1ftALJU READY, avalik avanemine kontrollitud 2026-12-19."
+      "note": "Avalik pakett v0.2: 25 postitust, 314 allikat portaali loenduse järgi; GitHub commit 82b446806d6fc05f53da18564c4b6a044055626f, Vercel production dpl_FwGPU8krEiJJSsyoXWZZV1ftALJU READY, avalik avanemine kontrollitud 2026-12-19.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/teadvuse-ja-perspektiivi-kaardistus/2026-12-19"
     },
     {
       "id": "intiimsuse-ja-rahulduse-kaardistus",
@@ -239,7 +245,8 @@
       "version": "v0.2",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "Avaldatud Maikeni heakskiidul 2026-12-19 11:42 Europe/Tallinn täieliku puhastatud paketina (1029 kirjet seisuga 2026-12-19 15:49, andmed osafailides data-1..9.json). Verceli projekt on Git-seotud Portaalid repo alamkaustaga, SSO-kaitse maas. GitHub Pages vajab repo seadetes sisselülitamist."
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19 11:42 Europe/Tallinn täieliku puhastatud paketina (1029 kirjet seisuga 2026-12-19 15:49, andmed osafailides data-1..9.json). Verceli projekt on Git-seotud Portaalid repo alamkaustaga, SSO-kaitse maas. GitHub Pages vajab repo seadetes sisselülitamist.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/intiimsuse-ja-rahulduse-kaardistus/2026-12-19"
     },
     {
       "id": "ilu-ja-valimuse-kaardistus",
@@ -270,7 +277,8 @@
       "version": "fa1e20f9d69db8ef5e2810e3ca43ac91d572bf09",
       "updated_at": "2026-12-19",
       "zulip_channel": "#ilu",
-      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. Pakett v0.1: portaali 300 uusimat postitust (id 191-490), 790 allikat, 35 allikakanalit; vanemad postitused lisatakse järgmistes pakettides. Eraldi repo loomine on GitHub Appi õigustega blokeeritud (403), seega elab pakett Portaalid repo alamkaustas. Verceli leht loeb sama data.json-i GitHubist; deploy on failipõhine, uuendused tuleb lükata mõlemasse."
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19. Pakett v0.1: portaali 300 uusimat postitust (id 191-490), 790 allikat, 35 allikakanalit; vanemad postitused lisatakse järgmistes pakettides. Eraldi repo loomine on GitHub Appi õigustega blokeeritud (403), seega elab pakett Portaalid repo alamkaustas. Verceli leht loeb sama data.json-i GitHubist; deploy on failipõhine, uuendused tuleb lükata mõlemasse.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/ilu-ja-valimuse-portaal/2026-12-19"
     },
     {
       "id": "patriootlikkuse-ja-riikluse-kaardistus",
@@ -286,7 +294,8 @@
       "version": "8aba1514c971c5aa7984768519009a98e330ce04",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19. Varasem registriuuendus (commit 6903d34) kirjutati 13 sekundit hiljem teise lõime registripushiga üle."
+      "note": "GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19. Varasem registriuuendus (commit 6903d34) kirjutati 13 sekundit hiljem teise lõime registripushiga üle.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/patriootlikkuse-ja-riikluse-kaardistus/2026-12-19"
     },
     {
       "id": "laste-meedia-portaal",
@@ -302,7 +311,8 @@
       "version": "033196389701d9efb568ee951c6cf866a8da8067",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "Summary-only pakett; GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19; registrikirje oli puudu."
+      "note": "Summary-only pakett; GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19; registrikirje oli puudu.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/laste-meedia-portaal/2026-12-19"
     },
     {
       "id": "meeste-meedia-portaal",
@@ -318,7 +328,8 @@
       "version": "75e5fe6b12fa13edc338322d411cc3007a76052c",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19; registrikirje oli puudu."
+      "note": "GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19; registrikirje oli puudu.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/meeste-meedia-portaal/2026-12-19"
     },
     {
       "id": "naiste-meedia-portaal",
@@ -364,7 +375,8 @@
       "version": "c20955cf3b6b4feb469a625436b4d12b2efeb8bf",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "Summary-only pakett; GitHubi kaust on teismeliste-meedia, Verceli domeen kontrollitud 2026-12-19; registrikirje oli puudu."
+      "note": "Summary-only pakett; GitHubi kaust on teismeliste-meedia, Verceli domeen kontrollitud 2026-12-19; registrikirje oli puudu.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/teismeliste-meedia-portaal/2026-12-19"
     },
     {
       "id": "margus-markus-nimeuuring",
@@ -380,7 +392,8 @@
       "version": "096deb4223c5367dbdcbf8b5cd27a0a755752062",
       "updated_at": "2026-12-19",
       "zulip_channel": null,
-      "note": "Avaldatud Maikeni heakskiidul 2026-12-19: avalik nimeuuring ja ingliskeelne audio. Vercelis originaal-MP3 osadena, GitHubis audio lehe sisse manustatuna. GitHub Pages vajab repo seadetes sisselülitamist."
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-19: avalik nimeuuring ja ingliskeelne audio. Vercelis originaal-MP3 osadena, GitHubis audio lehe sisse manustatuna. GitHub Pages vajab repo seadetes sisselülitamist.",
+      "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/margus-markus-nimeuuring/2026-12-19"
     }
   ],
   "github_account": {
