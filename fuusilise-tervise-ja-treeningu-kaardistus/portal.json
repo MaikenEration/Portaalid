@@ -1,0 +1,13 @@
+{
+  "id": "fuusilise-tervise-ja-treeningu-kaardistus",
+  "name": "Füüsilise tervise ja treeningu kaardistus",
+  "language": "et",
+  "visibility": "public",
+  "version": "2026-12-19",
+  "posts": 57,
+  "channels": 44,
+  "concepts": 43,
+  "zulip_channel": "füüsiline-tervis",
+  "data": "data/portal-link-register.tsv",
+  "note": "Sama andmestik GitHub Pages ja Vercel versioonis; Vercelis võib olla lisadisain. Isiklikud plaanid ja sisemised logid ei ole avalikus paketis."
+}
