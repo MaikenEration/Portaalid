@@ -60,6 +60,7 @@ Need on registris, aga avalikku paketti veel ei ole; iga avalikustamine on erald
 
 - Iga portaal elab oma alamkaustas selles repos ja oma Verceli aadressil; teemad ei segune.
 - GitHub Pages on plaanitud staatiliseks peegliks samast sisust, aga seisuga 2026-12-19 ei ole Pages veel sisse lülitatud (kontrollitud: aadress annab 404). Sisselülitamine: repo Settings → Pages → Deploy from a branch → main → root. Kuni kontrollitud aadressi pole, ei väida README Pagesi elusana.
+- Enne suurt veebiloogika muudatust jääb iga portaali täis HTML koopia snapshotina alles: [VERSIOONID.md](VERSIOONID.md) ja alamkaust `versioonid/<portaal>/<kuupäev>/` (esimesed snapshotid 2026-12-19 kõigile 13 elusale portaalile; iga portaali snapshoti aadress on registris `versions_url` väljal).
 - Sisu algallikas on iga portaali baas/register; see repo on kontrollitud avalik väljavõte, mida uuendatakse partiidena paar korda päevas.
 - **Ühe kirjutaja reegel:** `portals.json` uuendatakse ainult värskelt kaugseisu lugedes, muudatusi ühendades, lükates ja tagasi lugedes — vana kohaliku koopia pealt üle ei kirjutata.
 - Linkimisreegel igas portaalis: alglugu/autor/kanal, täpne süvalink URL-ina, eraldi kuupäevad (avaldamine, kogumine, lisamine, uuendus), kontekst, märksõnad sünonüümidega, hashtagid, markerid, tõenduse tugevus ja piirid, lingi staatus. URL-e ei oletata kunagi; taastamata lingid märgitakse ausalt ja on auditi järjekorras.
