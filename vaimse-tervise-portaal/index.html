@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaimse tervise portaal</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px;line-height:1.5;color:#1c2b26;background:#f7faf8}h1{font-size:1.6rem}.help{background:#e6f2ec;border:1px solid #b9d8c6;border-radius:10px;padding:12px 16px}.card{background:#fff;border:1px solid #dde7e0;border-radius:10px;padding:14px 16px;margin:12px 0}.meta{color:#5a6d63;font-size:.88rem}.tag{color:#2e6b4f;font-size:.85rem}input,select{padding:8px;font-size:1rem;margin:4px 4px 4px 0}button{padding:8px 14px;font-size:1rem}a{color:#1d5c40}.warn{color:#8a5a00}</style></head>
+<body><h1>Vaimse tervise portaal</h1>
+<p>Reklaamivaba eestikeelne vaimse tervise atlas ja elav portaal: tõendus, ajalugu ja kultuurid, keha ja uni, teraapia ja oskused, suhted ja ühiskond, loodus ja tähendus, uudised, riskid ja arhiiv. Iga kirje juures alglugu, autor või organisatsioon, kanal, täpne süvalink, kuupäevad, kontekst, märksõnad ja hashtagid, tõenduse piirid ning lingi staatus. See ei ole diagnoos ega individuaalne ravisoovitus.</p>
+<div class="help"><strong>Abi Eestis:</strong> eluoht <strong>112</strong> · kriisinõustamine <strong>116 006</strong> · hingehoiu telefon <strong>116 123</strong> (iga päev 10.00–00.00) · perearsti nõuandetelefon <strong>1220</strong> · lasteabi <strong>116 111</strong>. Allikas: <a href="https://enesetunne.ee/millised-on-abivoimalused/">enesetunne.ee</a> (kontrollitud 19.12.2026).</div>
+<p><input id="q" type="search" placeholder="Otsi märksõna, autorit, pealkirja…" size="34">
+<select id="ring"><option value="">Kõik ringid</option></select>
+<select id="sort"><option value="new">Uuemad ees (portaali lisamine)</option><option value="old">Vanemad ees</option></select></p>
+<p class="meta" id="count"></p><div id="list"></div>
+<button id="more">Näita rohkem</button>
+<script>
+let E=[],shown=0;
+const ringNames={1:'1 · Tuum',2:'2 · Keha ja aeg',3:'3 · Suhted ja elu',4:'4 · Ühiskond ja kultuur',5:'5 · Loodus ja planeet',6:'6 · Eksistents ja teadvus',7:'7 · Varjud ja tulevik'};
+fetch('data.json').then(r=>r.json()).then(d=>{E=d.entries;const rs=[...new Set(E.map(e=>e.ring).filter(Boolean))].sort();const sel=document.getElementById('ring');rs.forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=ringNames[r]||('Ring '+r);sel.appendChild(o)});render(true)});
+function filtered(){const q=document.getElementById('q').value.toLowerCase(),ring=document.getElementById('ring').value,sort=document.getElementById('sort').value;
+let a=E.filter(e=>(!ring||e.ring===ring)&&(!q||JSON.stringify(e).toLowerCase().includes(q)));
+a.sort((x,y)=>sort==='new'?(y.portaali_lisatud||'').localeCompare(x.portaali_lisatud||''):(x.portaali_lisatud||'').localeCompare(y.portaali_lisatud||''));return a}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function card(e){const link=e.url?`<a href="${esc(e.url)}">${esc(e.url)}</a>`:'<span class="warn">link taastamata</span>';
+return `<div class="card"><strong>${esc(e.originaalpealkiri||e.postitus)}</strong>
+<div class="meta">${esc(e.autor_organisatsioon||'autor puudub')} · ${esc(e.kanal)} · ring ${esc(e.ring)} · ${esc(e.worker)}</div>
+<div>${link} <span class="meta">(${esc(e.lingi_staatus)})</span></div>
+<div class="meta">Avaldatud: ${esc(e.avaldatud||'puudub')} · kogutud: ${esc(e.kogutud)} · portaali lisatud: ${esc(e.portaali_lisatud)} · uuendatud: ${esc(e.uuendatud)}</div>
+${e.lisalingid_kontekst?`<div class="meta">Kontekst: ${esc(e.lisalingid_kontekst)}</div>`:''}
+${e.toenduse_tugevus_piirid?`<div class="meta">Tõendus ja piirid: ${esc(e.toenduse_tugevus_piirid)}</div>`:''}
+<div class="tag">${esc(e.marksonad)} ${esc(e.hashtagid)}</div></div>`}
+function render(reset){const a=filtered();if(reset)shown=0;const next=a.slice(shown,shown+100);
+document.getElementById('list').innerHTML=(reset?'':document.getElementById('list').innerHTML)+next.map(card).join('');
+shown+=next.length;document.getElementById('count').textContent=`Näitan ${shown} / ${a.length} kirjet (kokku ${E.length})`;
+document.getElementById('more').style.display=shown<a.length?'':'none'}
+['q','ring','sort'].forEach(id=>document.getElementById(id).addEventListener('input',()=>render(true)));
+document.getElementById('more').addEventListener('click',()=>render(false));
+</script></body></html>
