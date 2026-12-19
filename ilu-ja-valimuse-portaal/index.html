@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilu ja välimuse portaal</title>
+<meta name="description" content="Reklaamivaba eestikeelne ilu ja välimuse portaal: kontrollitud leiud, algallikad, täpsed süvalingid, eraldi kuupäevad, kontekst ja tõenduse piirid.">
+<style>
+:root{--bg:#fbf6f2;--card:#fffdfb;--ink:#2e2118;--muted:#77665a;--accent:#a03d5c;--accent2:#5c6b3f;--line:#ead9cf}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+header{padding:2.2rem 1.2rem 1.4rem;text-align:center;background:radial-gradient(circle at 50% -20%,#f6dbe4,transparent 60%)}
+h1{margin:.2rem 0;font-size:clamp(1.9rem,5vw,3rem);font-weight:normal}
+.sub{color:var(--muted);max-width:46rem;margin:.4rem auto;line-height:1.55}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.85rem;color:var(--muted);background:var(--card)}
+nav{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;font-size:.95rem}
+a{color:var(--accent);word-break:break-all}
+.controls{max-width:64rem;margin:1rem auto;padding:0 1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+input,select{font:inherit;padding:.55rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);color:var(--ink)}
+input{flex:1;min-width:12rem}
+main{max-width:64rem;margin:0 auto;padding:0 1rem 3rem;display:grid;gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem 1.2rem}
+.card h2{margin:.1rem 0 .4rem;font-size:1.25rem;font-weight:normal}
+.meta{color:var(--muted);font-size:.92rem;line-height:1.55}
+.kind{color:var(--accent2);font-size:.9rem}
+.tags{font-size:.88rem;color:var(--muted)}
+details{margin-top:.5rem}summary{cursor:pointer;color:var(--accent)}
+.src{margin:.6rem 0;padding:.6rem .8rem;border-left:3px solid var(--line);background:#fdf8f4}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;border-top:1px solid var(--line);font-size:.92rem;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">v0.1 · uuendatud 2026-12-19 · reklaamivaba</div>
+  <h1>Ilu ja välimuse portaal</h1>
+  <p class="sub">Tervislikum, lihtsam, mitmekülgsem ja üllatuslikum ilu: vundament, nahk, juuksed,
+  stiil, psühholoogia, kultuur ja varjuküljed. Iga kirje juures on alglugu, autor/organisatsioon,
+  kanal, täpne süvalink, eraldi kuupäevad, kontekst, märksõnad ja tõenduse piirid.
+  URL-e ei oletata kunagi; taastamata märgitakse ausalt.</p>
+  <p class="sub" id="coverage"></p>
+  <nav>
+    <a href="https://github.com/MaikenEration/Portaalid">Portaalide keskus</a>
+    <a href="https://github.com/MaikenEration/Portaalid/tree/main/ilu-ja-valimuse-portaal">GitHubi pakett</a>
+    <a href="https://raw.githubusercontent.com/MaikenEration/Portaalid/main/ilu-ja-valimuse-portaal/data.json">Andmed (JSON)</a>
+  </nav>
+</header>
+<div class="controls">
+  <input id="q" type="search" placeholder="Otsi pealkirja, märksõna, autorit…" aria-label="Otsing">
+  <select id="ring" aria-label="Ring"><option value="">Kõik ringid</option></select>
+  <select id="kind" aria-label="Liik"><option value="">Kõik liigid</option></select>
+  <select id="sort" aria-label="Sorteerimine">
+    <option value="added-desc">Portaali lisatud: uuemad ees</option>
+    <option value="added-asc">Portaali lisatud: vanemad ees</option>
+    <option value="src-desc">Allika kuupäev: uuemad ees</option>
+    <option value="src-asc">Allika kuupäev: vanemad ees</option>
+    <option value="upd-desc">Viimati täiendatud: uuemad ees</option>
+  </select>
+</div>
+<main id="list"><p class="meta">Laen andmeid…</p></main>
+<footer>Ilu ja välimuse portaal on Maiken-e-ration portaalide osa. Sisu algallikas on portaali
+baas/register; see leht on selle kontrollitud avalik väljavõte. Meditsiinilised teemad ei ole
+diagnoos ega ravisoovitus.</footer>
+<script>
+const RINGS={1:'1 · Molekul ja rakk',2:'2 · Kehaosad ja süsteemid',3:'3 · Meeled ja mulje',4:'4 · Igapäevane praktika',5:'5 · Psühholoogia ja identiteet',6:'6 · Suhted ja ühiskond',7:'7 · Kultuur, ajalugu ja filosoofia',8:'8 · Loodus, keskkond ja tulevik'};
+const KINDS={uudis:'Uudis',fundament:'Fundament',vana_hea:'Vana hea leid',hoiatus:'Hoiatus'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d=s=>s?esc(String(s).slice(0,10)):'teadmata / taastamata';
+let DATA=null;
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json();})
+.catch(()=>fetch('https://raw.githubusercontent.com/MaikenEration/Portaalid/main/ilu-ja-valimuse-portaal/data.json').then(r=>r.json()))
+.then(data=>{
+  DATA=data;
+  document.getElementById('coverage').textContent=data.coverage+' Kokku '+data.count+' kirjet, '+data.source_count+' allikat, '+data.channel_count+' allikakanalit.';
+  const ring=document.getElementById('ring'),kind=document.getElementById('kind');
+  [...new Set(data.entries.map(e=>e.ring))].sort().forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=RINGS[r]||('Ring '+r);ring.appendChild(o);});
+  [...new Set(data.entries.map(e=>e.kind))].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=KINDS[k]||k;kind.appendChild(o);});
+  render();
+}).catch(()=>{document.getElementById('list').innerHTML='<p class="meta">Andmete laadimine ebaõnnestus.</p>';});
+function srcHtml(s){
+  const link=s.url?'<a href="'+esc(s.url)+'">'+esc(s.url)+'</a>':'teadmata / taastamata';
+  return '<div class="src"><div><strong>Alglugu:</strong> '+esc(s.title||'teadmata / taastamata')+'</div>'+
+  '<div class="meta">Autor/organisatsioon: '+esc(s.author||'teadmata / taastamata')+' · Kanal: '+esc(s.channel||'teadmata / taastamata')+'</div>'+
+  '<div class="meta">Süvalink: '+link+'</div>'+
+  '<div class="meta">Avaldatud: '+d(s.published_at)+' · Kogutud: '+d(s.collected_at)+' · Lingi staatus: '+esc(s.link_status||'kontrollimist vajav')+'</div></div>';
+}
+function render(){
+  if(!DATA)return;
+  const q=document.getElementById('q').value.toLowerCase(),ring=document.getElementById('ring').value,
+        kind=document.getElementById('kind').value,sort=document.getElementById('sort').value;
+  let rows=DATA.entries.filter(e=>(!ring||String(e.ring)===ring)&&(!kind||e.kind===kind)&&
+    (!q||JSON.stringify(e).toLowerCase().includes(q)));
+  const key={ 'added-desc':e=>e.portal_added_at||'','added-asc':e=>e.portal_added_at||'',
+              'src-desc':e=>e.source_date||'','src-asc':e=>e.source_date||'0000',
+              'upd-desc':e=>e.updated_at||''}[sort];
+  rows.sort((a,b)=>sort.endsWith('asc')?String(key(a)).localeCompare(String(key(b))):String(key(b)).localeCompare(String(key(a))));
+  document.getElementById('list').innerHTML=rows.slice(0,300).map(e=>
+   '<article class="card"><div class="kind">'+esc(KINDS[e.kind]||e.kind||'')+' · '+esc(RINGS[e.ring]||'')+' · '+esc(e.category||'')+'</div>'+
+   '<h2>'+esc(e.title)+'</h2><p>'+esc(e.body||'')+'</p>'+
+   '<div class="meta">Autor (portaal): '+esc(e.author||'')+' · Allika kuupäev: '+esc(e.source_date_label||d(e.source_date))+
+   ' · Kogutud: '+d(e.collected_at)+' · Portaali lisatud: '+d(e.portal_added_at)+' · Viimati täiendatud: '+d(e.updated_at)+
+   ' · Lingi staatus: '+esc(e.link_status||'')+'</div>'+
+   '<div class="tags">'+esc((e.keywords||[]).join(', '))+'<br>'+esc((e.hashtags||[]).join(' '))+'</div>'+
+   '<details><summary>Allikad, tõendus ja riskid ('+(e.sources||[]).length+')</summary>'+
+   (e.sources||[]).map(srcHtml).join('')+
+   '<p class="meta"><strong>Vaatenurk:</strong> '+esc(e.perspective||'')+'</p>'+
+   '<p class="meta"><strong>Tõendus ja piirid:</strong> '+esc(e.evidence||'')+'</p>'+
+   '<p class="meta"><strong>Risk:</strong> '+esc(e.risk||'')+'</p></details></article>').join('')
+   ||'<p class="meta">Ühtegi kirjet ei leitud.</p>';
+}
+['q','ring','kind','sort'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+</script>
+</body>
+</html>
