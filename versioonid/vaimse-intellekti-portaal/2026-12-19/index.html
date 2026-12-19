@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaimse intellekti portaal</title>
+<meta name="description" content="Eestikeelne reklaamivaba elav portaal vaimse intellekti kohta: õppimine, mälu, tähelepanu, loovus, tarkus ja aju tervis — dateeritud, süvalinkidega leiud üheksas kaugusringis.">
+<style>
+:root{--bg:#0d1220;--card:#161d31;--ink:#eef1f8;--muted:#a7b0c6;--accent:#e8a33d;--teal:#2dd4bf;--line:#2a3450}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+header{padding:3rem 1.2rem 1.6rem;text-align:center;background:radial-gradient(ellipse at 50% -20%,#27335c 0%,var(--bg) 65%)}
+h1{font-size:clamp(1.9rem,5vw,3rem);margin:.2rem 0;font-weight:normal;letter-spacing:.02em}
+.sub{color:var(--muted);max-width:44rem;margin:.6rem auto;font-style:italic}
+.stats{color:var(--teal);font-size:.95rem}
+main{max-width:62rem;margin:0 auto;padding:1rem 1.2rem 3rem}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 1.4rem}
+.controls input,.controls select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.5rem;padding:.55rem .8rem;font:inherit;font-size:.95rem}
+.controls input{flex:1 1 14rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.2rem 1.4rem;margin-bottom:1rem}
+.meta{color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:.8rem}
+.ring{color:var(--accent)}
+h2{font-size:1.3rem;margin:.4rem 0;font-weight:normal}
+.dek{color:#d5dbec}
+details{margin-top:.6rem}summary{cursor:pointer;color:var(--teal)}
+.takeaway{border-left:3px solid var(--accent);padding:.4rem .9rem;background:#1b2440;margin:.8rem 0}
+.evidence{color:var(--muted);font-size:.92rem}
+.sources{font-size:.9rem}.sources li{margin-bottom:.45rem}
+a{color:var(--teal);word-break:break-all}
+.badge{color:#ffb4a2;border:1px solid #7a4636;border-radius:1rem;padding:.02rem .5rem;font-size:.78rem;white-space:nowrap}
+.tags{color:var(--muted);font-size:.85rem}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<div class="ring">✦ observatoorium ✦</div>
+<h1>Vaimse intellekti portaal</h1>
+<p class="sub">Õppimine, mälu, tähelepanu, loovus, tarkus ja aju tervis — üheksa kaugusringi sõnast ja neuronist kultuuri, tehnoloogia ja kosmoseni. Reklaamivaba; iga leid kannab alglugu, autorit või kanalit, täpset süvalinki, eraldi kuupäevi ja tõenduse piire. Taastamata kohad on ausalt märgitud.</p>
+<p class="stats" id="stats">Laen andmeid…</p>
+</header>
+<main>
+<div class="controls">
+<input id="q" type="search" placeholder="Otsi pealkirjast, tekstist, märksõnast…" aria-label="Otsing">
+<select id="ring" aria-label="Kaugusring"><option value="">Kõik ringid</option></select>
+<select id="section" aria-label="Sektsioon"><option value="">Kõik sektsioonid</option></select>
+<select id="sort" aria-label="Järjestus">
+<option value="desc">Uuemad enne</option><option value="asc">Vanemad enne (kronoloogiline)</option>
+</select>
+</div>
+<div id="list"></div>
+</main>
+<footer>Vaimse intellekti portaal · baas on tõe allikas, see leht on selle kontrollitud väljavõte · uuendatud <span id="upd"></span></footer>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let POSTS=[];
+function srcLi(s){
+ const un=/taastamata|teadmata/.test(s.author+s.published);
+ return `<li>${esc(s.author)} — <a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a><br>
+ <span class="tags">${esc(s.channel)} · avaldatud: ${esc(s.published)} · kogutud: ${esc(String(s.collected).slice(0,10))} · ${esc(s.link_status)}</span>
+ ${un?' <span class="badge">osalt taastamata</span>':''}<br><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a></li>`;
+}
+function render(){
+ const q=document.getElementById('q').value.toLowerCase(),ring=document.getElementById('ring').value,
+ sec=document.getElementById('section').value,sort=document.getElementById('sort').value;
+ let ps=POSTS.filter(p=>(!ring||p.ring==ring)&&(!sec||p.section===sec)&&
+   (!q||JSON.stringify(p).toLowerCase().includes(q)));
+ ps.sort((a,b)=>sort==='asc'?a.created_at.localeCompare(b.created_at):b.created_at.localeCompare(a.created_at));
+ document.getElementById('list').innerHTML=ps.map(p=>`<article>
+  <div class="meta"><span class="ring">Ring ${p.ring}/9</span><span>${esc(p.section)}</span><span>${esc(p.mode)}</span><span>${esc(p.created_at.slice(0,10))}</span></div>
+  <h2>${esc(p.title)}</h2><p class="dek">${esc(p.dek)}</p>
+  <details><summary>Loe postitust ja allikaid (${p.sources.length})</summary>
+  ${p.body.map(b=>`<p>${esc(b)}</p>`).join('')}
+  <div class="takeaway"><strong>Praktiline järeldus:</strong> ${esc(p.takeaway)}</div>
+  <p class="evidence"><strong>Tõenduse tugevus:</strong> ${esc(p.evidence_strength)}<br><strong>Piirid:</strong> ${esc(p.evidence_note)}</p>
+  <p class="tags">${p.hashtags.map(h=>'#'+esc(h)).join(' ')} · ${p.keywords.map(esc).join('; ')}</p>
+  <h3>Allikad</h3><ol class="sources">${p.sources.map(srcLi).join('')}</ol>
+  ${p.supplements.map(s=>`<h3>${esc(s.title)}</h3><p>${esc(s.body)}</p><ol class="sources">${s.sources.map(srcLi).join('')}</ol>`).join('')}
+  </details></article>`).join('')||'<p>Ühtegi vastet ei leitud.</p>';
+}
+fetch('data.json').then(r=>r.json()).then(d=>{
+ POSTS=d.posts;
+ document.getElementById('stats').textContent=`${d.post_count} postitust · ${d.source_count} allikat · ${d.count} registrikirjet`;
+ document.getElementById('upd').textContent=d.updated_at;
+ const rings=[...new Set(POSTS.map(p=>p.ring))].sort((a,b)=>a-b);
+ document.getElementById('ring').innerHTML='<option value="">Kõik ringid</option>'+rings.map(r=>`<option value="${r}">Ring ${r}/9</option>`).join('');
+ const secs=[...new Set(POSTS.map(p=>p.section))].sort();
+ document.getElementById('section').innerHTML='<option value="">Kõik sektsioonid</option>'+secs.map(s=>`<option>${esc(s)}</option>`).join('');
+ ['q','ring','section','sort'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+ render();
+}).catch(e=>{document.getElementById('stats').textContent='Andmete laadimine ebaõnnestus: '+e;});
+</script>
+</body>
+</html>
