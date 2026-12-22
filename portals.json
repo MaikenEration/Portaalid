@@ -342,7 +342,7 @@
       "vercel_url": "https://naiste-meedia-portaal.vercel.app",
       "visibility": "public",
       "status": "live",
-      "version": "f0e578f2416d4a6412fa381121a0046bece08f92",
+      "version": "3f11b63fe97984be8e71b7ced4451b0c45b24338",
       "updated_at": "2026-12-22",
       "zulip_channel": null,
       "note": "Avaldatud Maikeni heakskiidul 2026-12-22. Pakett v0.1: 211 lugu (188 kinnitatud süvalinki, 23 URL taastamata), 29 süvauuringut, 179 autorit/häält, 127 allikakanalit. Vercel Git-ühendatud Portaalid alamkaustaga (rootDirectory naiste-meedia-portaal). GitHub Pages vajab repo seadetes sisselülitamist/kontrolli."
