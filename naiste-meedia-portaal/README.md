@@ -21,8 +21,8 @@ ettevõtlus; haridus ja teadus; poliitika ja ühiskond; pere ja
 hooldus; suhted ja intiimsus; ilu, mood ja kehapilt; kultuur, sport
 ja saavutused; kogukonnad ja seltsid; meedia enda kujutamine; varia.
 
-Seis v0.1, uuendatud 2026-12-22: 211 lugu (188 kinnitatud süvalinki,
-23 URL taastamata), 29 süvauuringut, 179 autorit/häält, 127
+Seis v0.1, uuendatud 2026-12-22: 213 lugu (190 kinnitatud süvalinki,
+23 URL taastamata), 29 süvauuringut, 188 autorit/häält, 131
 allikakanalit. Sisu algallikas on naiste meedia baas/register;
 see kaust on selle kontrollitud avalik väljavõte. Uuendused tulevad
 pakettidena toimetaja kontrolli kaudu, dedupe-märgitult.
