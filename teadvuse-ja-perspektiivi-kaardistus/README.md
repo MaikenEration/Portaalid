@@ -8,11 +8,11 @@ kosmos ning võimalike meelte piirid.
 - `data.json` — sama andmestik masinloetavalt
 - Keskus: https://github.com/MaikenEration/Portaalid
 
-Seis 2026-12-19 21:48 Europe/Tallinn (avalik pakett v0.3): 25 postitust, portaali
-loenduse järgi 329 allikat, 569 süvalingi esinemist
-(517 unikaalset) ja 226 kontekstilingu esinemist
-(210 unikaalset) registris; öine järjekord tühi. Märksõnade
-sünonüümid on kaardistatud 48 mõistele, 374
+Seis 2026-12-22 08:52 Europe/Tallinn (avalik pakett v0.9): 25 postitust, portaali
+loenduse järgi 376 allikat, 632 süvalingi esinemist
+(596 unikaalset) ja 249 kontekstilingu esinemist
+(246 unikaalset) registris; avaldamisjärjekorras on ausalt märgitud 7 kandidaati, mis ei ole veel avaldatud ega siin loenduses. Märksõnade
+sünonüümid on kaardistatud 268 mõistele, 269
 unikaalset märksõna on ausalt kaardistamata. GitHubi ja Verceli versioon
 kasutavad sama paketti. Sisu algallikas on portaali baas/register; see on selle
 kontrollitud avalik väljavõte. Sisemisi märkmeid, töölogisid, saladusi ega
