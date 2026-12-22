@@ -242,8 +242,8 @@
       "vercel_url": "https://intiimsuse-ja-rahulduse-kaardistus.vercel.app",
       "visibility": "public",
       "status": "live",
-      "version": "v0.3",
-      "updated_at": "2026-12-19",
+      "version": "v0.9",
+      "updated_at": "2026-12-22",
       "zulip_channel": null,
       "note": "Avaldatud Maikeni heakskiidul 2026-12-19 11:42 Europe/Tallinn täieliku puhastatud paketina (1124 kirjet seisuga 2026-12-19 21:49, andmed osafailides data-1..10.json). Verceli projekt on Git-seotud Portaalid repo alamkaustaga, SSO-kaitse maas. GitHub Pages vajab repo seadetes sisselülitamist.",
       "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/intiimsuse-ja-rahulduse-kaardistus/2026-12-19"
