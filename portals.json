@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-22",
   "note": "Avalik keskregister, uuendatud 2026-12-19. Keskus on olemasolev avalik repo MaikenEration/Portaalid (Maikeni valik). Aadressid täidetakse pärast repode/projektide loomist; URL-e ei oletata. visibility on vaikesoovitus, lõplik otsus on Maikeni oma iga portaali kohta eraldi.",
   "index": {
     "repo": "MaikenEration.github.io",
@@ -336,15 +336,16 @@
       "name": "Naiste meedia portaal",
       "group": "meedia",
       "space_slug": "naiste-meedia-portaal",
-      "repo": "naiste-meedia-portaal",
-      "repo_url": null,
+      "repo": "Portaalid/naiste-meedia-portaal",
+      "repo_url": "https://github.com/MaikenEration/Portaalid/tree/main/naiste-meedia-portaal",
       "github_pages_url": null,
-      "vercel_url": null,
+      "vercel_url": "https://naiste-meedia-portaal.vercel.app",
       "visibility": "public",
-      "status": "planned",
-      "version": null,
-      "updated_at": null,
-      "zulip_channel": null
+      "status": "live",
+      "version": "f0e578f2416d4a6412fa381121a0046bece08f92",
+      "updated_at": "2026-12-22",
+      "zulip_channel": null,
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-22. Pakett v0.1: 211 lugu (188 kinnitatud süvalinki, 23 URL taastamata), 29 süvauuringut, 179 autorit/häält, 127 allikakanalit. Vercel Git-ühendatud Portaalid alamkaustaga (rootDirectory naiste-meedia-portaal). GitHub Pages vajab repo seadetes sisselülitamist/kontrolli."
     },
     {
       "id": "eakate-meedia-portaal",
