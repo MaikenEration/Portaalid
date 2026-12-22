@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="et"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eakate meedia portaal — Eesti vanemaealisi puudutav meedia</title>
+<meta name="description" content="Reklaamivaba elav kaart suure selge kirjaga: Eesti eakaid ja vanemaealisi puudutavad lood, süvauuringud, autorid ja allikakanalid täpsete süvalinkide, kuupäevade ja tõenduse piiridega.">
+<style>
+:root{--bg:#f7f4ec;--card:#fff;--ink:#1d1a12;--muted:#4d4636;--accent:#7a3b12;--accent2:#b45f1d;--line:#d8cdb4}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:20px}
+header{background:linear-gradient(135deg,#4a2408,#7a3b12 55%,#b45f1d);color:#fff;padding:2.6rem 1.2rem 2rem;text-align:center}
+header h1{margin:0 0 .4rem;font-size:2.5rem;font-weight:600}header p{margin:.2rem auto;max-width:46rem}
+.lily{font-size:2.2rem}.counts{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem;font-family:system-ui,sans-serif;font-size:1rem}
+.counts b{font-size:1.6rem;display:block}
+.abi{background:#fff3df;border-bottom:2px solid var(--line);text-align:center;padding:.7rem 1rem;font-family:system-ui,sans-serif;font-size:1.05rem;font-weight:600}
+main{max-width:64rem;margin:0 auto;padding:1.2rem}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0;font-family:system-ui,sans-serif}
+.controls input,.controls select{padding:.7rem .8rem;border:2px solid var(--line);border-radius:.6rem;background:#fff;font-size:1.05rem;color:var(--ink)}
+.controls input{flex:1;min-width:14rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.tabs button{border:2px solid var(--accent);background:#fff;color:var(--accent);border-radius:2rem;padding:.55rem 1.2rem;cursor:pointer;font-size:1.05rem;font-weight:600}
+.tabs button.on{background:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.3rem;margin:.9rem 0;box-shadow:0 1px 4px rgba(74,36,8,.08)}
+.card h3{margin:.1rem 0 .4rem;font-size:1.35rem}.meta{color:var(--muted);font-size:.95rem;font-family:system-ui,sans-serif}
+.tag{display:inline-block;background:#f3e3cb;color:#5c2d0c;border-radius:1rem;padding:.1rem .7rem;margin:.15rem .2rem .15rem 0;font-size:.9rem;font-family:system-ui,sans-serif}
+a{color:var(--accent);word-break:break-all}.url{font-size:.95rem;font-family:ui-monospace,monospace}
+details{margin-top:.5rem}summary{cursor:pointer;color:var(--accent);font-family:system-ui,sans-serif;font-size:1rem;font-weight:600}
+.deep pre{white-space:pre-wrap;font-family:inherit;font-size:1rem}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:1rem}
+</style></head><body>
+<header><div class="lily">🌸</div><h1>Eakate meedia portaal</h1>
+<p>Eesti eakaid ja vanemaealisi puudutava meedia elav kaart — lood, süvauuringud, autorid ja allikakanalid. Iga kirje juures algallikas, täpne süvalink, eraldi kuupäevad, kontekst, märksõnad ja tõenduse piirid. URL-e ei oletata kunagi; taastamata lingid on ausalt märgitud.</p>
+<div class="counts" id="counts"></div></header>
+<div class="abi" id="abi"></div>
+<main>
+<div class="tabs" id="tabs">
+<button data-t="lood" class="on">Lood</button><button data-t="suvauuringud">Süvauuringud</button>
+<button data-t="autorid">Autorid ja hääled</button><button data-t="allikad">Allikakanalid</button>
+<button data-t="aastaring">Aastaring</button><button data-t="korrektsioonid">Korrektsioonid</button></div>
+<div class="controls">
+<input id="q" type="search" placeholder="Otsi pealkirjast, autorist, kanalist, märksõnast…">
+<select id="cat"><option value="">Kõik kategooriad</option></select>
+<select id="tone"><option value="">Kõik toonid</option></select>
+<select id="form"><option value="">Kõik vormid</option></select>
+<select id="imp"><option value="">Kõik olulisused</option><option value="5">Olulisus 5</option><option value="4">Olulisus 4</option><option value="3">Olulisus 3</option><option value="2">Olulisus 2</option><option value="1">Olulisus 1</option></select>
+<select id="sort"><option value="new">Uuemad eespool (kronoloogiline)</option><option value="old">Vanemad eespool</option><option value="imp">Olulisuse järgi</option></select>
+<select id="link"><option value="">Kõik lingistaatused</option><option value="ok">Kinnitatud URL</option><option value="no">URL taastamata</option></select>
+</div>
+<p class="meta" id="shown"></p><div id="list"></div>
+</main>
+<footer>Maiken-e-ration portaalid · reklaamivaba · andmed: <a href="data.json">data.json</a> · keskus: <a href="https://github.com/MaikenEration/Portaalid">github.com/MaikenEration/Portaalid</a></footer>
+<script>
+let D=null,tab='lood';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+ $('abi').textContent=d.abiinfo;
+ $('counts').innerHTML=[['lugu',d.loend.lood],['süvauuringut',d.loend.suvauuringud],['autorit/häält',d.loend.autorid],['allikakanalit',d.loend.allikad],['kinnitatud süvalinki',d.loend.kinnitatud_url]]
+  .map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join('');
+ d.kategooriad.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('cat').append(o)});
+ [...new Set(d.lood.flatMap(s=>s.toon.split(';').map(x=>x.trim())))].sort().forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('tone').append(o)});
+ [...new Set(d.lood.map(s=>s.vorm))].sort().forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('form').append(o)});
+ render();});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
+['q','cat','tone','form','imp','sort','link'].forEach(id=>$(id).addEventListener('input',render));
+function match(obj,q){return !q||JSON.stringify(obj).toLowerCase().includes(q)}
+function storyCard(s){return `<article class="card"><h3>${esc(s.pealkiri)}</h3>
+ <p class="meta">${esc(s.kanal)}${s.sektsioon?' · '+esc(s.sektsioon):''} · avaldatud ${esc(s.avaldatud)} · kogutud ${esc(s.kogutud)} · portaali lisatud ${esc(s.portaali_lisatud)}${s.uuendatud?' · uuendatud '+esc(s.uuendatud):''}</p>
+ <p class="meta">Autor: ${esc(s.autor||'näitamata')}${s.roll?' ('+esc(s.roll)+')':''} · vorm: ${esc(s.vorm)} · toon: ${esc(s.toon)} · olulisus ${esc(s.olulisus)}/5</p>
+ <p>${esc(s.kokkuvote)}</p>
+ <p>${s.kategooriad.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</p>
+ ${s.url?`<p class="url">Süvalink: <a href="${esc(s.url)}">${esc(s.url)}</a></p>`:`<p class="url">URL taastamata — ${esc(s.url_tekst)}</p>`}
+ <details><summary>Kontekst, märksõnad ja tõenduse piirid</summary>
+ <p class="meta">Lingi staatus: ${esc(s.lingi_staatus)}</p>
+ ${s.marksonad_tagid?`<p>Märksõnad/tagid: ${esc(s.marksonad_tagid)}</p>`:''}
+ ${s.lisalingid_kontekst?`<p>Kontekst ja lisalingid: ${esc(s.lisalingid_kontekst)}</p>`:''}
+ ${s.seotud?`<p>Seotud lood: ${esc(s.seotud)}</p>`:''}
+ ${s.toendus_piirid?`<p>Tõenduse tugevus ja piirid: ${esc(s.toendus_piirid)}</p>`:''}
+ ${s.suvauuring?`<p>Süvauuring: ${esc(s.suvauuring)}</p>`:''}</details></article>`}
+function render(){if(!D)return;const q=$('q').value.toLowerCase(),cat=$('cat').value,tone=$('tone').value,form=$('form').value,imp=$('imp').value,sort=$('sort').value,link=$('link').value;let html='',n=0;
+ if(tab==='lood'){let a=D.lood.filter(s=>match(s,q)&&(!cat||s.kategooriad.includes(cat))&&(!tone||s.toon.includes(tone))&&(!form||s.vorm===form)&&(!imp||s.olulisus===imp)&&(!link||(link==='ok')===!!s.url));
+  a.sort((x,y)=>sort==='imp'?(+y.olulisus||0)-(+x.olulisus||0):sort==='old'?x.avaldatud.localeCompare(y.avaldatud):y.avaldatud.localeCompare(x.avaldatud));
+  n=a.length;html=a.map(storyCard).join('')}
+ else if(tab==='suvauuringud'){let a=D.suvauuringud.filter(s=>match(s,q));n=a.length;
+  html=a.map(s=>`<article class="card deep"><h3>${esc(s.pealkiri)}</h3><details><summary>Loe süvauuringut</summary><pre>${esc(s.tekst)}</pre></details></article>`).join('')}
+ else if(tab==='autorid'){let a=D.autorid.filter(s=>match(s,q));n=a.length;
+  html=a.map(s=>`<article class="card"><h3>${esc(s.nimi)}</h3><p class="meta">${esc(s.kanalid)} · ${esc(s.roll)}${s.organisatsioon?' · '+esc(s.organisatsioon):''}</p>
+  <p>Teemad: ${esc(s.pohiteemad)} · tüüpiline toon: ${esc(s.tuupiline_toon)} · lugusid baasis: ${esc(s.postitusi_baasis)}</p>
+  ${s.avalik_profiil?`<p class="url"><a href="${esc(s.avalik_profiil)}">${esc(s.avalik_profiil)}</a></p>`:''}
+  ${s.lisalingid_kontekst?`<p>Kontekst: ${esc(s.lisalingid_kontekst)}</p>`:''}
+  <p class="meta">Esmamärge ${esc(s.esmamarige)} · viimane märge ${esc(s.viimane_marge)} · kogutud ${esc(s.kogutud_kuupaev)} · lingi staatus: ${esc(s.lingi_staatus)}</p></article>`).join('')}
+ else if(tab==='allikad'){let a=D.allikad.filter(s=>match(s,q));n=a.length;
+  html=a.map(s=>`<article class="card"><h3>${esc(s.kanal)}</h3><p class="meta">${esc(s['tüüp'])} · sektsioonid: ${esc(s.sektsioonid)} · kontrollitud ${esc(s.kontrollitud)}</p>
+  <p>${esc(s.markus)}</p><p>Märksõnad/tagid: ${esc(s.tagid)}</p>
+  ${s.url?`<p class="url"><a href="${esc(s.url)}">${esc(s.url)}</a></p>`:'<p class="url">URL taastamata</p>'}
+  ${s.lisalingid_kontekst?`<p>Kontekst: ${esc(s.lisalingid_kontekst)}</p>`:''}
+  <p class="meta">Kogutud ${esc(s.kogutud_kuupaev)} · lingi staatus: ${esc(s.lingi_staatus)}</p></article>`).join('')}
+ else if(tab==='aastaring'){let a=D.aastaring.filter(s=>match(s,q));n=a.length;
+  html=a.map(s=>`<article class="card"><h3>${esc(s.aeg)} — ${esc(s.teema)}</h3><p>${esc(s.kirjeldus)}</p></article>`).join('')}
+ else{let a=D.korrektsioonid.filter(s=>match(s,q));n=a.length;
+  html=a.map(s=>`<article class="card"><p>${esc(s)}</p></article>`).join('')}
+ $('shown').textContent='Näidatakse '+n+' kirjet · uuendatud '+D.uuendatud+' · '+D.versioon;
+ $('list').innerHTML=html||'<p>Ühtegi kirjet ei leitud.</p>'}
+</script></body></html>
