@@ -225,10 +225,10 @@
       "vercel_url": "https://teadvuse-ja-perspektiivi-kaardistus.vercel.app",
       "visibility": "public",
       "status": "live",
-      "version": "0.3",
-      "updated_at": "2026-12-19",
+      "version": "0.9",
+      "updated_at": "2026-12-22",
       "zulip_channel": null,
-      "note": "Avalik pakett v0.3: 25 postitust, 329 allikat portaali loenduse järgi, märksõnade sünonüümikaart 48 mõistele; GitHub commit e05cadf756e7400f9c9472ff75f25e2d8d12904f, Vercel production dpl_XHezEkSXzWSjv3M2JrKxFR6W1jwf READY, avalik avanemine kontrollitud 2026-12-19.",
+      "note": "Avalik pakett v0.9: 25 postitust, 376 allikat portaali loenduse järgi, märksõnade sünonüümikaart 268 mõistele (osad 1-15); GitHub commitid 72246ac530cba0bc47c527e64484f6e8b2cbd397, ea27e7f91fafe34a829d9ebb13988f70dd3c0f7c, 449bb4302a6b591409925953722ad966fd333845 (failikaupa push), Vercel production dpl_7pq3kXtzJiRNu2qAny78K4FFbXVU READY gitSource'iga samast commitist, avalik avanemine kontrollitud 2026-12-22.",
       "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/teadvuse-ja-perspektiivi-kaardistus/2026-12-19"
     },
     {
