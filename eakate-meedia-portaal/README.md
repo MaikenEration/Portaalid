@@ -25,9 +25,9 @@ sport ja saavutused; poliitika, õigused ja esindatus;
 kogukonnad ja seltsid; meedia kujutamine ja keel; surm,
 matused ja elu lõpp; varia, elustiil ja nostalgia.
 
-Seis v0.2, uuendatud 2026-12-22: 177 lugu (175 kinnitatud
-süvalinki, 2 URL taastamata), 46 süvauuringut, 158 autorit/häält,
-188 allikakanalit, 11 korrektsioonikirjet. Sisu algallikas on eakate meedia baas/register;
+Seis v0.4, uuendatud 2026-12-22: 179 lugu (177 kinnitatud
+süvalinki, 2 URL taastamata), 48 süvauuringut, 169 autorit/häält,
+189 allikakanalit, 11 korrektsioonikirjet. Sisu algallikas on eakate meedia baas/register;
 see kaust on selle kontrollitud avalik väljavõte. Uuendused tulevad
 pakettidena toimetaja kontrolli kaudu, dedupe-märgitult.
 
