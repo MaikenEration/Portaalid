@@ -225,10 +225,10 @@
       "vercel_url": "https://teadvuse-ja-perspektiivi-kaardistus.vercel.app",
       "visibility": "public",
       "status": "live",
-      "version": "0.9",
+      "version": "0.10",
       "updated_at": "2026-12-22",
       "zulip_channel": null,
-      "note": "Avalik pakett v0.9: 25 postitust, 376 allikat portaali loenduse järgi, märksõnade sünonüümikaart 268 mõistele (osad 1-15); GitHub commitid 72246ac530cba0bc47c527e64484f6e8b2cbd397, ea27e7f91fafe34a829d9ebb13988f70dd3c0f7c, 449bb4302a6b591409925953722ad966fd333845 (failikaupa push), Vercel production dpl_7pq3kXtzJiRNu2qAny78K4FFbXVU READY gitSource'iga samast commitist, avalik avanemine kontrollitud 2026-12-22.",
+      "note": "Avalik pakett v0.10: 25 postitust, 378 allikat portaali loenduse järgi, märksõnade sünonüümikaart 268 mõistele (osad 1-15); GitHub commitid ee9697c0ac41f31697cd9cc393a07d55c96515fb, 6c83c08b7c2369226afa5077ae9d09d05bdffc55, 669fe225dd00fc33a00317a96c8ecfb4cf8b6f48 (failikaupa push), Vercel production dpl_9nohYkB3uESQKSEzymMr6MewDo7M READY gitSource'iga samast commitist, avalik avanemine kontrollitud 2026-12-22.",
       "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/teadvuse-ja-perspektiivi-kaardistus/2026-12-19"
     },
     {
@@ -242,8 +242,8 @@
       "vercel_url": "https://intiimsuse-ja-rahulduse-kaardistus.vercel.app",
       "visibility": "public",
       "status": "live",
-      "version": "v0.9",
-      "updated_at": "2026-12-22",
+      "version": "v0.3",
+      "updated_at": "2026-12-19",
       "zulip_channel": null,
       "note": "Avaldatud Maikeni heakskiidul 2026-12-19 11:42 Europe/Tallinn täieliku puhastatud paketina (1124 kirjet seisuga 2026-12-19 21:49, andmed osafailides data-1..10.json). Verceli projekt on Git-seotud Portaalid repo alamkaustaga, SSO-kaitse maas. GitHub Pages vajab repo seadetes sisselülitamist.",
       "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/intiimsuse-ja-rahulduse-kaardistus/2026-12-19"
