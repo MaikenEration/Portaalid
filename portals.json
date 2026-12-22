@@ -358,10 +358,10 @@
       "vercel_url": "https://eakate-meedia-portaal.vercel.app",
       "visibility": "public",
       "status": "live",
-      "version": "v0.1",
+      "version": "v0.2",
       "updated_at": "2026-12-22",
       "zulip_channel": null,
-      "note": "Avaldatud Maikeni heakskiidul 2026-12-22. Pakett v0.1: 177 lugu (175 kinnitatud süvalinki, 2 URL taastamata), 45 süvauuringut, 151 autorit/häält, 188 allikakanalit. Verceli projekt eakate-meedia-portaal on seotud Portaalid repoga, juurkataloog eakate-meedia-portaal. GitHub Pages vajab repo seadetes sisselülitamist/kontrolli."
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-22. Pakett v0.2: 177 lugu (175 kinnitatud süvalinki, 2 URL taastamata), 46 süvauuringut, 158 autorit/häält, 188 allikakanalit, 11 korrektsioonikirjet. Verceli projekt eakate-meedia-portaal on seotud Portaalid repoga, juurkataloog eakate-meedia-portaal."
     },
     {
       "id": "teismeliste-meedia-portaal",
