@@ -352,15 +352,16 @@
       "name": "Eakate meedia portaal",
       "group": "meedia",
       "space_slug": "eakate-meedia-portaal",
-      "repo": "eakate-meedia-portaal",
-      "repo_url": null,
+      "repo": "Portaalid/eakate-meedia-portaal",
+      "repo_url": "https://github.com/MaikenEration/Portaalid/tree/main/eakate-meedia-portaal",
       "github_pages_url": null,
-      "vercel_url": null,
+      "vercel_url": "https://eakate-meedia-portaal.vercel.app",
       "visibility": "public",
-      "status": "planned",
-      "version": null,
-      "updated_at": null,
-      "zulip_channel": null
+      "status": "live",
+      "version": "v0.1",
+      "updated_at": "2026-12-22",
+      "zulip_channel": null,
+      "note": "Avaldatud Maikeni heakskiidul 2026-12-22. Pakett v0.1: 177 lugu (175 kinnitatud süvalinki, 2 URL taastamata), 45 süvauuringut, 151 autorit/häält, 188 allikakanalit. Verceli projekt eakate-meedia-portaal on seotud Portaalid repoga, juurkataloog eakate-meedia-portaal. GitHub Pages vajab repo seadetes sisselülitamist/kontrolli."
     },
     {
       "id": "teismeliste-meedia-portaal",

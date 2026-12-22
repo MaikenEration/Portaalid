@@ -10,6 +10,7 @@ märksõnad sünonüümide ja hashtagidega, tõenduse tugevus ja
 piirid, lingi staatus. URL-e ei oletata kunagi; taastamata
 lingid on ausalt märgitud.
 
+- Avalik leht (Vercel): https://eakate-meedia-portaal.vercel.app
 - GitHub: https://github.com/MaikenEration/Portaalid/tree/main/eakate-meedia-portaal
 - Keskus ja teised portaalid: https://github.com/MaikenEration/Portaalid
 - `index.html` — portaali leht (otsing, kategooria/tooni/vormi/
