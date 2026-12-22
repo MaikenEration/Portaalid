@@ -291,10 +291,10 @@
       "vercel_url": "https://patriootlikkuse-ja-riikluse-kaardis.vercel.app",
       "visibility": "public",
       "status": "live",
-      "version": "8aba1514c971c5aa7984768519009a98e330ce04",
-      "updated_at": "2026-12-19",
-      "zulip_channel": null,
-      "note": "GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19. Varasem registriuuendus (commit 6903d34) kirjutati 13 sekundit hiljem teise lõime registripushiga üle.",
+      "version": "4de33970e98711e2a81119744d026f23dab9de4c",
+      "updated_at": "2026-12-22",
+      "zulip_channel": "#patriootlikkus-ja-riiklus",
+      "note": "GitHubi kaust ja Verceli projekt/domeen kontrollitud 2026-12-19; batch-uuendus 2026-12-22 (1786 kirjet, 5267 süvalinki, snapshot 08:54 EET).",
       "versions_url": "https://github.com/MaikenEration/Portaalid/tree/main/versioonid/patriootlikkuse-ja-riikluse-kaardistus/2026-12-19"
     },
     {
